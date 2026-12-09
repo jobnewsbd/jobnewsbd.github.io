@@ -32,19 +32,40 @@ def make_id(prefix: str, key: str) -> str:
     return f"{prefix}-{digest}"
 
 
+def is_real_job_circular(title: str) -> bool:
+    t = title.lower()
+    blocked_words = [
+        "mandatory", "protest", "demand", "scam", "leak", "postponed",
+        "high court", "supreme court", "rule", "policy", "opinion",
+        "editorial", "strike", "demonstration", "arrest", "bribe",
+        "দাবি", "বিক্ষোভ", "আন্দোলন", "স্থগিত", "বাতিল", "প্রশ্নফাঁস", "দুর্নীতি"
+    ]
+    if any(b in t for b in blocked_words):
+        return False
+
+    required_words = [
+        "circular", "recruitment", "hiring", "vacancy", "vacancies", "job",
+        "officer", "executive", "engineer", "assistant", "manager", "teacher",
+        "salesman", "sales", "security", "guard", "supervisor", "cashier",
+        "delivery", "rider", "operator", "typist", "intern", "trainee",
+        "নিয়োগ", "নিয়োগ", "বিজ্ঞপ্তি", "সার্কুলার", "পদে", "চাকরি"
+    ]
+    return any(r in t for r in required_words)
+
+
 def detect_category(title: str, org: str = "", default: str = "Private") -> str:
     text = f"{title} {org}".lower()
-    if any(k in text for k in ["security", "guard", "ansar", "watchman"]):
+    if any(k in text for k in ["security", "guard", "ansar", "watchman", "নিরাপত্তা", "গার্ড"]):
         return "Security"
-    if any(k in text for k in ["shwapno", "aarong", "agora", "daraz", "rfl", "salesman", "sales executive", "showroom", "cashier", "outlet", "delivery", "rider", "super shop"]):
+    if any(k in text for k in ["shwapno", "aarong", "agora", "daraz", "rfl", "salesman", "sales executive", "showroom", "cashier", "outlet", "delivery", "rider", "super shop", "স্বপ্ন", "আড়ং", "বিক্রয়"]):
         return "Retail & Sales"
-    if any(k in text for k in ["bank", "bb.org", "sonali", "janata", "agrani", "brac bank", "dutch-bangla"]):
+    if any(k in text for k in ["bank", "bb.org", "sonali", "janata", "agrani", "brac bank", "dutch-bangla", "ব্যাংক"]):
         return "Bank"
-    if any(k in text for k in ["ngo", "brac", "asa", "proshika", "unicef", "undp", "save the children"]):
+    if any(k in text for k in ["ngo", "brac", "asa", "proshika", "unicef", "undp", "save the children", "এনজিও"]):
         return "NGO"
     if any(k in text for k in ["software", "developer", "programmer", "it ", "tech", "engineer", "cse"]):
         return "IT & Tech"
-    if any(k in text for k in ["ministry", "govt", "government", "teletalk", "bpsc", "directorate", "dc office", "police", "army", "railway", "সরকারি"]):
+    if any(k in text for k in ["ministry", "govt", "government", "teletalk", "bpsc", "directorate", "dc office", "police", "army", "railway", "সরকারি", "সৈনিক", "মন্ত্রণালয়", "অধিদপ্তর"]):
         return "Government"
     return default
 
@@ -82,10 +103,46 @@ def fetch_teletalk_govt_jobs() -> list:
                     "summary": f"Official government job circular for {text}. Check official Teletalk portal for post details and fees.",
                     "applySteps": "Apply online through the official Teletalk recruitment portal before the closing date."
                 })
-                if len(jobs) >= 10:
+                if len(jobs) >= 12:
                     break
     except Exception as exc:
         print(f"[Teletalk] skipped: {exc}")
+    return jobs
+
+
+def fetch_teletalkjob_portal_feed() -> list:
+    jobs = []
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    default_deadline = (datetime.now(timezone.utc) + timedelta(days=18)).strftime("%Y-%m-%d")
+    try:
+        feed = feedparser.parse("https://teletalkjob.com/feed/")
+        for entry in feed.entries[:8]:
+            title = clean_text(entry.get("title", ""))
+            if not title or not is_real_job_circular(title):
+                continue
+            link = entry.get("link", SITE_URL)
+            posted = today
+            if entry.get("published_parsed"):
+                posted = datetime(*entry.published_parsed[:3]).strftime("%Y-%m-%d")
+            cat = detect_category(title, "BD Job Circular", "Government")
+            jobs.append({
+                "id": make_id("tj", link or title),
+                "title": title[:140],
+                "organization": "Bangladesh Govt / Circular Portal",
+                "category": cat,
+                "vacancies": 1,
+                "salary": "As per Official Circular",
+                "qualification": "See Official Notice",
+                "location": "Bangladesh",
+                "postedDate": posted,
+                "deadline": default_deadline,
+                "ageLimit": "18 - 32 Years",
+                "applyUrl": link,
+                "summary": clean_text(entry.get("summary", ""))[:260] or f"Official circular: {title}",
+                "applySteps": "Click Official Portal / Apply to view the complete circular and apply online."
+            })
+    except Exception as exc:
+        print(f"[TeletalkJob Feed] skipped: {exc}")
     return jobs
 
 
@@ -132,12 +189,11 @@ def fetch_reliefweb_ngo_jobs() -> list:
     return jobs
 
 
-def fetch_google_news_bd_jobs() -> list:
+def fetch_filtered_circular_rss() -> list:
     queries = [
-        ("Retail & Sales", "Shwapno OR Aarong OR Agora OR Daraz OR PRAN RFL salesman job circular Bangladesh"),
-        ("Security", "Security Guard job circular Bangladesh"),
-        ("Government", "Government job circular Bangladesh Teletalk"),
-        ("Private", "Private company OR Bank job circular Bangladesh"),
+        ("Retail & Sales", '"Shwapno" OR "Aarong" OR "Agora" OR "Daraz" OR "PRAN-RFL" "job circular" Bangladesh'),
+        ("Security", '"Security Guard" "job circular" Bangladesh'),
+        ("Private", '"job circular" "apply" Bangladesh company OR bank'),
     ]
     jobs = []
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
@@ -153,6 +209,8 @@ def fetch_google_news_bd_jobs() -> list:
                     continue
                 parts = raw_title.rsplit(" - ", 1)
                 title = parts[0].strip()
+                if not is_real_job_circular(title):
+                    continue
                 source = parts[1].strip() if len(parts) > 1 else "BD Job Circular"
                 link = entry.get("link", SITE_URL)
                 cat = detect_category(title, source, default_cat)
@@ -174,7 +232,7 @@ def fetch_google_news_bd_jobs() -> list:
                     "deadline": default_deadline,
                     "ageLimit": "As per circular",
                     "applyUrl": link,
-                    "summary": clean_text(entry.get("summary", ""))[:260] or f"Latest {cat} job update from {source}.",
+                    "summary": clean_text(entry.get("summary", ""))[:260] or f"Latest {cat} job circular from {source}.",
                     "applySteps": "Click Official Portal / Apply below to read the full circular and apply."
                 })
         except Exception as exc:
@@ -230,11 +288,15 @@ def main():
         except Exception:
             existing = []
 
+    # Filter out any previously saved non-circular news items
+    existing = [item for item in existing if is_real_job_circular(item.get("title", ""))]
     seen_ids = {item.get("id") for item in existing if item.get("id")}
+
     collected = []
     collected.extend(fetch_teletalk_govt_jobs())
+    collected.extend(fetch_teletalkjob_portal_feed())
     collected.extend(fetch_reliefweb_ngo_jobs())
-    collected.extend(fetch_google_news_bd_jobs())
+    collected.extend(fetch_filtered_circular_rss())
 
     new_jobs = []
     for job in collected:
@@ -250,7 +312,7 @@ def main():
         json.dump(merged, f, ensure_ascii=False, indent=2)
 
     write_rss_feed(merged)
-    print(f"Done: {len(new_jobs)} new jobs added. Total stored: {len(merged)}")
+    print(f"Done: {len(new_jobs)} new real circulars added. Total stored: {len(merged)}")
 
 
 if __name__ == "__main__":
