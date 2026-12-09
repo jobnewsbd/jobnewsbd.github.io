@@ -32,6 +32,14 @@ def make_id(prefix: str, key: str) -> str:
     return f"{prefix}-{digest}"
 
 
+def format_pretty_date(date_str: str) -> str:
+    try:
+        dt = datetime.strptime(date_str[:10], "%Y-%m-%d")
+        return dt.strftime("%d %b %Y")
+    except Exception:
+        return date_str
+
+
 def is_real_job_circular(title: str) -> bool:
     t = title.lower()
     blocked_words = [
@@ -244,12 +252,23 @@ def write_rss_feed(jobs: list):
     now_rfc = format_datetime(datetime.now(timezone.utc))
     items_xml = []
     for job in jobs[:25]:
-        title = escape(f"[{job.get('category', 'Job')}] {job.get('title', '')}")
-        desc = escape(
-            f"Organization: {job.get('organization', '')} | "
-            f"Location: {job.get('location', 'Bangladesh')} | "
-            f"Deadline: {job.get('deadline', '')} — {job.get('summary', '')}"
+        cat = job.get("category", "Job")
+        cat_tag = re.sub(r"[^a-zA-Z0-9]", "", cat)
+        title = escape(f"[{cat}] {job.get('title', '')}")
+
+        fb_caption = (
+            f"📢 NEW JOB CIRCULAR: {job.get('title', '')}\n"
+            f"🏢 Organization: {job.get('organization', '')}\n"
+            f"📂 Category: {cat} Job\n"
+            f"👥 Vacancies: {job.get('vacancies', 1)}\n"
+            f"🎓 Qualification: {job.get('qualification', 'See Official Notice')}\n"
+            f"💰 Salary: {job.get('salary', 'As per Official Circular')}\n"
+            f"📍 Location: {job.get('location', 'Bangladesh')}\n"
+            f"⏰ Deadline: {format_pretty_date(job.get('deadline', ''))}\n\n"
+            f"🔗 Full Details & Apply:\n{SITE_URL}\n\n"
+            f"#JobNewsBD #BDJobs #{cat_tag}Job #BangladeshJobs"
         )
+
         link = escape(f"{SITE_URL}/?job={job.get('id', '')}")
         guid = escape(job.get("id", ""))
         items_xml.append(
@@ -258,7 +277,7 @@ def write_rss_feed(jobs: list):
             f"      <link>{link}</link>\n"
             f"      <guid isPermaLink=\"false\">{guid}</guid>\n"
             f"      <pubDate>{now_rfc}</pubDate>\n"
-            f"      <description>{desc}</description>\n"
+            f"      <description>{escape(fb_caption)}</description>\n"
             f"    </item>"
         )
 
@@ -288,7 +307,6 @@ def main():
         except Exception:
             existing = []
 
-    # Filter out any previously saved non-circular news items
     existing = [item for item in existing if is_real_job_circular(item.get("title", ""))]
     seen_ids = {item.get("id") for item in existing if item.get("id")}
 
