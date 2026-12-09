@@ -2,15 +2,18 @@ import hashlib
 import json
 import os
 import re
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
+from email.utils import format_datetime
 from html import unescape
 from urllib.parse import quote_plus
+from xml.sax.saxutils import escape
 
 import feedparser
 import requests
 from bs4 import BeautifulSoup
 
 DATA_FILE = os.path.join("data", "jobs.json")
+RSS_FILE = "feed.xml"
 SITE_URL = "https://jobnewsbd.github.io"
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/126.0 Safari/537.36"
@@ -48,8 +51,8 @@ def detect_category(title: str, org: str = "", default: str = "Private") -> str:
 
 def fetch_teletalk_govt_jobs() -> list:
     jobs = []
-    today = datetime.utcnow().strftime("%Y-%m-%d")
-    default_deadline = (datetime.utcnow() + timedelta(days=20)).strftime("%Y-%m-%d")
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    default_deadline = (datetime.now(timezone.utc) + timedelta(days=20)).strftime("%Y-%m-%d")
     url = "https://alljobs.teletalk.com.bd/jobs?keyword=&orgid=1"
     try:
         res = requests.get(url, headers=HEADERS, timeout=20)
@@ -105,8 +108,8 @@ def fetch_reliefweb_ngo_jobs() -> list:
             org_list = fields.get("source", [])
             org = org_list[0].get("name", "NGO / International Org") if org_list else "NGO / International Org"
             date_info = fields.get("date", {})
-            posted = (date_info.get("created") or datetime.utcnow().isoformat())[:10]
-            closing = (date_info.get("closing") or (datetime.utcnow() + timedelta(days=15)).isoformat())[:10]
+            posted = (date_info.get("created") or datetime.now(timezone.utc).isoformat())[:10]
+            closing = (date_info.get("closing") or (datetime.now(timezone.utc) + timedelta(days=15)).isoformat())[:10]
             apply_url = fields.get("url") or "https://reliefweb.int/jobs"
             jobs.append({
                 "id": make_id("ngo", str(item.get("id", title))),
@@ -137,8 +140,8 @@ def fetch_google_news_bd_jobs() -> list:
         ("Private", "Private company OR Bank job circular Bangladesh"),
     ]
     jobs = []
-    today = datetime.utcnow().strftime("%Y-%m-%d")
-    default_deadline = (datetime.utcnow() + timedelta(days=14)).strftime("%Y-%m-%d")
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    default_deadline = (datetime.now(timezone.utc) + timedelta(days=14)).strftime("%Y-%m-%d")
 
     for default_cat, query in queries:
         rss_url = f"https://news.google.com/rss/search?q={quote_plus(query)}&hl=en-BD&gl=BD&ceid=BD:en"
@@ -179,35 +182,42 @@ def fetch_google_news_bd_jobs() -> list:
     return jobs
 
 
-def post_to_facebook(job: dict) -> bool:
-    page_id = os.environ.get("FB_PAGE_ID", "").strip()
-    token = os.environ.get("FB_PAGE_TOKEN", "").strip()
-    if not page_id or not token:
-        return False
-
-    message = (
-        f"📢 NEW JOB CIRCULAR: {job['title']}\n"
-        f"🏢 Organization: {job['organization']}\n"
-        f"📂 Category: {job['category']} Job\n"
-        f"📍 Location: {job['location']}\n"
-        f"⏰ Deadline: {job['deadline']}\n\n"
-        f"🔗 Full Details & Apply Here:\n{SITE_URL}\n\n"
-        f"#JobNewsBD #BDJobs #BangladeshJobs #{job['category'].replace(' ', '').replace('&', '')}"
-    )
-
-    try:
-        resp = requests.post(
-            f"https://graph.facebook.com/v21.0/{page_id}/feed",
-            data={"message": message, "link": SITE_URL, "access_token": token},
-            timeout=20,
+def write_rss_feed(jobs: list):
+    now_rfc = format_datetime(datetime.now(timezone.utc))
+    items_xml = []
+    for job in jobs[:25]:
+        title = escape(f"[{job.get('category', 'Job')}] {job.get('title', '')}")
+        desc = escape(
+            f"Organization: {job.get('organization', '')} | "
+            f"Location: {job.get('location', 'Bangladesh')} | "
+            f"Deadline: {job.get('deadline', '')} — {job.get('summary', '')}"
         )
-        if resp.ok:
-            print(f"[FB] Posted: {job['title']}")
-            return True
-        print(f"[FB] Failed ({resp.status_code}): {resp.text}")
-    except Exception as exc:
-        print(f"[FB] Error: {exc}")
-    return False
+        link = escape(f"{SITE_URL}/?job={job.get('id', '')}")
+        guid = escape(job.get("id", ""))
+        items_xml.append(
+            f"    <item>\n"
+            f"      <title>{title}</title>\n"
+            f"      <link>{link}</link>\n"
+            f"      <guid isPermaLink=\"false\">{guid}</guid>\n"
+            f"      <pubDate>{now_rfc}</pubDate>\n"
+            f"      <description>{desc}</description>\n"
+            f"    </item>"
+        )
+
+    rss_content = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<rss version="2.0">\n'
+        '  <channel>\n'
+        '    <title>Job News BD — Latest Bangladesh Job Circulars</title>\n'
+        f'    <link>{SITE_URL}</link>\n'
+        '    <description>Daily Bangladesh Govt, Private, Super Shop, Security, Bank &amp; NGO Job Circulars</description>\n'
+        '    <language>en-us</language>\n'
+        f'    <lastBuildDate>{now_rfc}</lastBuildDate>\n'
+        + "\n".join(items_xml)
+        + "\n  </channel>\n</rss>\n"
+    )
+    with open(RSS_FILE, "w", encoding="utf-8") as f:
+        f.write(rss_content)
 
 
 def main():
@@ -232,11 +242,6 @@ def main():
             seen_ids.add(job["id"])
             new_jobs.append(job)
 
-    # Limit Facebook auto-posts to 3 per run to avoid spam restrictions
-    for job in new_jobs[:3]:
-        post_to_facebook(job)
-
-    # Merge newest first and keep up to 80 recent circulars
     merged = new_jobs + existing
     merged.sort(key=lambda x: x.get("postedDate", ""), reverse=True)
     merged = merged[:80]
@@ -244,6 +249,7 @@ def main():
     with open(DATA_FILE, "w", encoding="utf-8") as f:
         json.dump(merged, f, ensure_ascii=False, indent=2)
 
+    write_rss_feed(merged)
     print(f"Done: {len(new_jobs)} new jobs added. Total stored: {len(merged)}")
 
 
