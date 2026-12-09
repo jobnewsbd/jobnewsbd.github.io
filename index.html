@@ -6,8 +6,8 @@
   <meta name="monetag" content="2b695e5f329026e40ea02150c725760f">
   <script src="https://quge5.com/88/tag.min.js" data-zone="322453" async data-cfasync="false"></script>
 
-  <title>Job News BD — Bangladesh Govt & Private Job Circulars</title>
-  <meta name="description" content="Job News BD: Daily updated Bangladesh Government, Private, Bank, NGO, and IT job circulars with deadlines, qualifications, and official apply links." />
+  <title>Job News BD — Bangladesh Govt, Private, Super Shop & Security Job Circulars</title>
+  <meta name="description" content="Job News BD: Daily updated Bangladesh Government, Private, Bank, NGO, Super Shop Salesman (Shwapno, Aarong, Agora, Daraz, RFL), Security Guard, and IT job circulars." />
   <meta name="theme-color" content="#047857" />
 
   <!-- Browser Tab Logo (Favicon) -->
@@ -55,14 +55,14 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-emerald-100 selection:text-emerald-900">
+<body class="min-h-screen flex flex-col antialiased selection:bg-emerald-100 selection:text-emerald-900 overflow-x-hidden">
 
   <!-- Top Utility Bar -->
   <div class="bg-brand-900 text-emerald-100 text-xs py-1.5 px-4">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2">
         <span class="inline-flex h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span>Updated Daily &bull; Bangladesh Govt &amp; Private Job Circulars</span>
+        <span>Updated Daily &bull; Bangladesh Govt, Private, Sales &amp; Security Jobs</span>
       </div>
       <div class="flex items-center gap-3">
         <span id="todayDateLabel" class="text-emerald-200/90 font-medium"></span>
@@ -73,7 +73,7 @@
   <!-- Main Sticky Header -->
   <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <button id="brandHomeBtn" type="button" class="flex items-center gap-2.5 text-left group">
+      <button id="brandHomeBtn" type="button" class="flex items-center gap-2.5 text-left group shrink-0">
         <!-- Custom Brand Logo SVG (Matches Browser Tab Favicon) -->
         <svg class="w-9 h-9 shrink-0 shadow-sm rounded-xl transition group-hover:scale-105" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true">
           <rect width="64" height="64" rx="16" fill="#047857" />
@@ -93,22 +93,49 @@
       </button>
 
       <!-- Desktop Nav -->
-      <nav class="hidden md:flex items-center gap-1 text-sm font-medium text-slate-600">
-        <button type="button" data-nav-cat="All" class="nav-cat-btn px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition">All Jobs</button>
-        <button type="button" data-nav-cat="Government" class="nav-cat-btn px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition">Govt Jobs</button>
-        <button type="button" data-nav-cat="Private" class="nav-cat-btn px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition">Private</button>
-        <button type="button" data-nav-cat="Bank" class="nav-cat-btn px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition">Bank</button>
-        <button type="button" data-nav-cat="NGO" class="nav-cat-btn px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition">NGO</button>
-        <button type="button" data-nav-cat="IT & Tech" class="nav-cat-btn px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition">IT &amp; Tech</button>
+      <nav class="hidden lg:flex items-center gap-1 text-sm font-medium text-slate-600">
+        <button type="button" data-nav-cat="All" class="nav-cat-btn px-2.5 py-1.5 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition">All</button>
+        <button type="button" data-nav-cat="Government" class="nav-cat-btn px-2.5 py-1.5 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition">Govt</button>
+        <button type="button" data-nav-cat="Private" class="nav-cat-btn px-2.5 py-1.5 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition">Private</button>
+        <button type="button" data-nav-cat="Retail & Sales" class="nav-cat-btn px-2.5 py-1.5 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition">Sales &amp; Shop</button>
+        <button type="button" data-nav-cat="Security" class="nav-cat-btn px-2.5 py-1.5 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition">Security</button>
+        <button type="button" data-nav-cat="Bank" class="nav-cat-btn px-2.5 py-1.5 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition">Bank</button>
+        <button type="button" data-nav-cat="NGO" class="nav-cat-btn px-2.5 py-1.5 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition">NGO</button>
+        <button type="button" data-nav-cat="IT & Tech" class="nav-cat-btn px-2.5 py-1.5 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition">IT</button>
       </nav>
 
-      <!-- Header Actions -->
+      <!-- Header Actions (Saved + Mobile Hamburger Menu) -->
       <div class="flex items-center gap-2">
         <button id="savedFilterBtn" type="button" class="relative inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-200 text-sm font-medium text-slate-700 hover:bg-slate-50 transition">
           <i data-lucide="bookmark" class="w-4 h-4 text-brand-700"></i>
-          <span>Saved</span>
+          <span class="hidden sm:inline">Saved</span>
           <span id="savedCountBadge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full text-xs font-semibold bg-brand-100 text-brand-800">0</span>
         </button>
+
+        <!-- Mobile / Tablet Menu Button -->
+        <button id="mobileMenuBtn" type="button" aria-label="Open category menu" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center p-2 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100 transition">
+          <i id="mobileMenuIcon" data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile / Tablet Slide-Down Category Menu -->
+    <div id="mobileMenuDrawer" class="hidden lg:hidden border-t border-slate-200 bg-white shadow-lg">
+      <div class="max-w-7xl mx-auto px-4 py-4 space-y-3">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 px-1">Browse Job Categories</div>
+        <div id="mobileNavGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+          <!-- Populated dynamically with counts by JS -->
+        </div>
+        <div class="pt-2 border-t border-slate-100 flex items-center gap-2">
+          <button id="mobileUrgentBtn" type="button" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold hover:bg-amber-100 transition">
+            <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+            <span>Closing Soon</span>
+          </button>
+          <button id="mobileSavedBtn" type="button" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-brand-50 border border-brand-200 text-brand-800 text-xs font-bold hover:bg-brand-100 transition">
+            <i data-lucide="bookmark" class="w-3.5 h-3.5"></i>
+            <span>Saved Jobs</span>
+          </button>
+        </div>
       </div>
     </div>
   </header>
@@ -122,10 +149,10 @@
           <span>Bangladesh's Daily Updated Job Circular Portal</span>
         </div>
         <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
-          Find Latest Bangladesh Govt &amp; Private Job Circulars
+          Find Latest Bangladesh Govt, Private &amp; Super Shop Jobs
         </h1>
         <p class="mt-2 text-sm sm:text-base text-emerald-100/85 max-w-2xl">
-          Browse verified government ministries, bank recruitments, NGOs, and private company openings with clear deadlines, qualifications, and official apply links.
+          Browse government ministries, bank recruitments, NGOs, Shwapno, Aarong, Agora, Daraz, RFL salesman, security guard, and corporate openings across Bangladesh.
         </p>
 
         <!-- Search Bar -->
@@ -135,7 +162,7 @@
             <input
               id="searchInput"
               type="text"
-              placeholder="Search post, organization, district, or degree (e.g. Bank, Dhaka, BCS, HSC)..."
+              placeholder="Search Shwapno, RFL, Security, Bank, Govt, Dhaka, HSC..."
               class="w-full pl-10 pr-10 py-3 rounded-xl bg-white text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400 shadow-sm"
             />
             <button id="clearSearchBtn" type="button" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1" aria-label="Clear search">
@@ -161,8 +188,8 @@
           <div id="statGovt" class="text-xl sm:text-2xl font-extrabold mt-0.5">0</div>
         </div>
         <div class="rounded-xl bg-white/10 border border-white/10 px-4 py-3">
-          <div class="text-xs text-emerald-200/80 font-medium">Private &amp; Bank</div>
-          <div id="statPrivate" class="text-xl sm:text-2xl font-extrabold mt-0.5">0</div>
+          <div class="text-xs text-emerald-200/80 font-medium">Sales, Shop &amp; Security</div>
+          <div id="statPopular" class="text-xl sm:text-2xl font-extrabold mt-0.5">0</div>
         </div>
         <div class="rounded-xl bg-white/10 border border-white/10 px-4 py-3">
           <div class="text-xs text-amber-200/90 font-medium">Closing Within 5 Days</div>
@@ -172,11 +199,59 @@
     </div>
   </section>
 
+  <!-- =======================================================================
+       ADSTERRA TOP RESPONSIVE BANNER ZONE
+       Desktop: 728x90 | Tablet: 468x60 | Mobile: 320x50
+       ======================================================================= -->
+  <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 pt-5 overflow-hidden">
+    <!-- Desktop 728x90 Leaderboard -->
+    <div class="hidden lg:flex justify-center items-center min-h-[90px]">
+      <script>
+        atOptions = {
+          'key' : 'd3c59a43d81a940ed864dc574d09890b',
+          'format' : 'iframe',
+          'height' : 90,
+          'width' : 728,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bauval.org/22/d3c59a43d81a940ed864dc574d09890b"></script>
+    </div>
+
+    <!-- Tablet 468x60 Banner -->
+    <div class="hidden sm:flex lg:hidden justify-center items-center min-h-[60px]">
+      <script>
+        atOptions = {
+          'key' : 'c6ba20c7e23aab1dff573badd6fc987e',
+          'format' : 'iframe',
+          'height' : 60,
+          'width' : 468,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bauval.org/22/c6ba20c7e23aab1dff573badd6fc987e"></script>
+    </div>
+
+    <!-- Mobile 320x50 Banner -->
+    <div class="flex sm:hidden justify-center items-center min-h-[50px]">
+      <script>
+        atOptions = {
+          'key' : '6a1abd83d2b8a42d719d5cfb96021a94',
+          'format' : 'iframe',
+          'height' : 50,
+          'width' : 320,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bauval.org/22/6a1abd83d2b8a42d719d5cfb96021a94"></script>
+    </div>
+  </div>
+
   <!-- Main Content Area -->
-  <main id="jobFeedAnchor" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+  <main id="jobFeedAnchor" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5">
     <!-- Category Filter Pills + Urgent Filter -->
     <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
-      <div id="categoryPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+      <div id="categoryPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 max-w-full">
         <!-- Rendered by JS -->
       </div>
       <div class="flex items-center gap-2">
@@ -218,10 +293,32 @@
             Show All Circulars
           </button>
         </div>
+
+        <!-- ADSTERRA NATIVE BANNER (All Devices: Mobile + Tablet + Desktop) -->
+        <div class="pt-3 overflow-hidden">
+          <div class="bg-white rounded-2xl border border-slate-200/80 p-3 shadow-sm">
+            <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/eb2f4eaf1c613355fbaf57be960ba8f9"></script>
+            <div id="container-eb2f4eaf1c613355fbaf57be960ba8f9"></div>
+          </div>
+        </div>
       </div>
 
       <!-- Right Sidebar -->
-      <aside class="lg:col-span-4 space-y-5 lg:sticky lg:top-20">
+      <aside class="lg:col-span-4 space-y-5">
+        <!-- ADSTERRA 300x250 MEDIUM RECTANGLE (All Devices: Desktop & Mobile) -->
+        <div class="flex justify-center items-center overflow-hidden bg-white rounded-2xl border border-slate-200/80 p-2.5 shadow-sm">
+          <script>
+            atOptions = {
+              'key' : '4205d4fc38eeea19028e90cc17206272',
+              'format' : 'iframe',
+              'height' : 250,
+              'width' : 300,
+              'params' : {}
+            };
+          </script>
+          <script data-cfasync="false" src="https://bauval.org/22/4205d4fc38eeea19028e90cc17206272"></script>
+        </div>
+
         <!-- Deadlines Watchlist Widget -->
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
           <div class="flex items-center justify-between mb-3">
@@ -236,6 +333,42 @@
           </div>
         </div>
 
+        <!-- ADSTERRA 160x600 WIDE SKYSCRAPER (Desktop Sidebar) -->
+        <div class="hidden lg:flex justify-center items-center overflow-hidden bg-white rounded-2xl border border-slate-200/80 p-3 shadow-sm">
+          <script>
+            atOptions = {
+              'key' : '96930b3849c1e7436d7feb7be0547e35',
+              'format' : 'iframe',
+              'height' : 600,
+              'width' : 160,
+              'params' : {}
+            };
+          </script>
+          <script data-cfasync="false" src="https://bauval.org/22/96930b3849c1e7436d7feb7be0547e35"></script>
+        </div>
+
+        <!-- Category Summary -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <h2 class="font-bold text-slate-900 text-sm mb-3">Browse by Sector</h2>
+          <div id="sectorCountsList" class="space-y-2 text-sm">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- ADSTERRA 160x300 SKYSCRAPER (Desktop Sidebar) -->
+        <div class="hidden lg:flex justify-center items-center overflow-hidden bg-white rounded-2xl border border-slate-200/80 p-3 shadow-sm">
+          <script>
+            atOptions = {
+              'key' : '2a9389a0fdaf4a72c0732f76df0194a3',
+              'format' : 'iframe',
+              'height' : 300,
+              'width' : 160,
+              'params' : {}
+            };
+          </script>
+          <script data-cfasync="false" src="https://bauval.org/22/2a9389a0fdaf4a72c0732f76df0194a3"></script>
+        </div>
+
         <!-- Share & Updates Card -->
         <div class="bg-gradient-to-br from-blue-600 to-blue-700 text-white rounded-2xl p-5 shadow-sm">
           <div class="flex items-center gap-2.5 mb-2">
@@ -248,20 +381,12 @@
             </div>
           </div>
           <p class="text-xs text-blue-100/90 leading-relaxed mt-2">
-            Every new government and private job circular in Bangladesh is updated here daily. Bookmark this page or share any circular directly to Facebook.
+            Govt, Bank, Shwapno, Aarong, Agora, Daraz, RFL &amp; Security circulars updated daily. Bookmark this page or share with job seekers.
           </p>
           <button id="copySiteLinkBtn" type="button" class="mt-3.5 w-full py-2 px-3 rounded-xl bg-white text-blue-700 font-semibold text-xs hover:bg-blue-50 transition flex items-center justify-center gap-1.5">
             <i data-lucide="share-2" class="w-4 h-4"></i>
             <span>Copy Website Link</span>
           </button>
-        </div>
-
-        <!-- Category Summary -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-          <h2 class="font-bold text-slate-900 text-sm mb-3">Browse by Sector</h2>
-          <div id="sectorCountsList" class="space-y-2 text-sm">
-            <!-- Populated by JS -->
-          </div>
         </div>
       </aside>
     </div>
@@ -280,7 +405,7 @@
         </svg>
         <div>
           <div class="font-bold text-white text-sm">Job News BD</div>
-          <p class="mt-0.5 text-slate-400">Daily Bangladesh Govt &amp; Private Job Circulars. Always verify official notices before applying.</p>
+          <p class="mt-0.5 text-slate-400">Daily Bangladesh Govt, Private, Super Shop &amp; Security Job Circulars. Always verify official notices before applying.</p>
         </div>
       </div>
       <div class="flex flex-wrap items-center gap-4">
@@ -360,13 +485,61 @@
 
   <script>
     // =========================================================================
-    // INITIAL FALLBACK DATA (Automatically synced from ./data/jobs.json on GitHub Pages)
+    // INITIAL STARTER FEED (Automatically replaced by live ./data/jobs.json on GitHub Pages)
     // =========================================================================
     const DEFAULT_JOBS = [
       {
+        id: 'bd-shop-01',
+        title: 'Outlet Sales Executive / Customer Service Associate (Full-Time & Part-Time)',
+        organization: 'Shwapno — ACI Logistics Ltd. (Starter Preview)',
+        category: 'Retail & Sales',
+        vacancies: 120,
+        salary: 'BDT 14,000 - 18,000 + Sales Bonus',
+        qualification: 'HSC / Bachelor (Students can apply)',
+        location: 'Dhaka, Chattogram, Sylhet Outlets',
+        postedDate: '2026-12-09',
+        deadline: '2026-12-20',
+        ageLimit: '18 - 28 Years',
+        applyUrl: 'https://shwapno.com',
+        summary: 'Starter preview listing showing how super shop salesman & customer service circulars appear once live auto-sync is enabled.',
+        applySteps: 'Apply via official career portal or walk-in interview with NID copy, 2 passport photos, and updated CV.'
+      },
+      {
+        id: 'bd-sec-02',
+        title: 'Security Guard & Security Supervisor (Day / Night Shift)',
+        organization: 'PRAN-RFL Group & Corporate Facilities (Starter Preview)',
+        category: 'Security',
+        vacancies: 150,
+        salary: 'BDT 13,500 - 20,000 + Accommodation',
+        qualification: 'SSC / Class 8 Pass (Height min 5\'5")',
+        location: 'Dhaka, Gazipur, Narayanganj, Narsingdi',
+        postedDate: '2026-12-09',
+        deadline: '2026-12-18',
+        ageLimit: '20 - 40 Years',
+        applyUrl: 'https://pranrflgroup.com',
+        summary: 'Starter preview listing for Security Guard and Supervisor openings across factories, warehouses, and retail outlets.',
+        applySteps: 'Bring NID, educational certificate, chairman certificate, and 2 photos directly to the official recruitment center.'
+      },
+      {
+        id: 'bd-shop-03',
+        title: 'Showroom Sales Associate & Cashier (Aarong / Agora / Daraz Hub)',
+        organization: 'Aarong — BRAC Enterprises (Starter Preview)',
+        category: 'Retail & Sales',
+        vacancies: 65,
+        salary: 'BDT 15,000 - 22,000 + Festival Bonus',
+        qualification: 'HSC / Honours Running or Completed',
+        location: 'Dhaka, Chattogram, Khulna, Rajshahi',
+        postedDate: '2026-12-08',
+        deadline: '2026-12-14',
+        ageLimit: '19 - 28 Years',
+        applyUrl: 'https://aarong.com',
+        summary: 'Starter preview listing for retail showroom sales, billing desk, and inventory assistance roles.',
+        applySteps: 'Submit online application through the official brand career portal before the closing date.'
+      },
+      {
         id: 'bd-gov-01',
         title: 'Assistant Director & Officer (Combined Recruitment)',
-        organization: 'Bangladesh Bank — Bankers Selection Committee',
+        organization: 'Bangladesh Bank — Bankers Selection Committee (Starter Preview)',
         category: 'Bank',
         vacancies: 220,
         salary: 'BDT 22,000 - 53,060 (Grade 9)',
@@ -376,13 +549,13 @@
         deadline: '2026-12-13',
         ageLimit: '21 - 32 Years',
         applyUrl: 'https://erecruitment.bb.org.bd',
-        summary: 'Combined state-owned bank recruitment notice. Candidates must have at least two first divisions/classes and no third division in any public examination.',
-        applySteps: 'Submit online application through Bangladesh Bank eRecruitment portal with CV Identification Number and pay exam fee via mobile financial service.'
+        summary: 'Starter preview listing for combined state-owned bank recruitment notice.',
+        applySteps: 'Submit online application through Bangladesh Bank eRecruitment portal.'
       },
       {
         id: 'bd-gov-02',
         title: 'Office Assistant-cum-Computer Typist & Data Entry Operator',
-        organization: 'Ministry of Public Administration',
+        organization: 'Ministry of Public Administration (Starter Preview)',
         category: 'Government',
         vacancies: 148,
         salary: 'BDT 9,300 - 22,490 (Grade 16)',
@@ -392,45 +565,29 @@
         deadline: '2026-12-26',
         ageLimit: '18 - 32 Years',
         applyUrl: 'https://mopa.gov.bd',
-        summary: 'Government circular for Grade 16 administrative and computer operator roles. Minimum typing speed of 20 WPM in Bangla and 20 WPM in English required.',
-        applySteps: 'Fill out the online Teletalk application form, upload 300x300 photo and 300x80 signature, then confirm fee via Teletalk prepaid SMS within 72 hours.'
+        summary: 'Starter preview listing for Grade 16 government administrative and computer operator roles.',
+        applySteps: 'Fill out the online Teletalk application form and confirm fee via Teletalk prepaid SMS.'
       },
       {
-        id: 'bd-gov-03',
-        title: 'Sub-Assistant Engineer (Civil / Electrical)',
-        organization: 'Local Government Engineering Department (LGED)',
-        category: 'Government',
-        vacancies: 95,
-        salary: 'BDT 16,000 - 38,640 (Grade 10)',
-        qualification: 'Diploma in Civil / Electrical Engineering',
-        location: 'District & Upazila Offices',
+        id: 'bd-shop-04',
+        title: 'Delivery Hero / Hub Operations & Rider (Fixed + Commission)',
+        organization: 'Daraz Bangladesh Ltd. (Starter Preview)',
+        category: 'Retail & Sales',
+        vacancies: 200,
+        salary: 'BDT 18,000 - 30,000 (Commission Based)',
+        qualification: 'SSC / HSC + Android Smartphone',
+        location: 'Dhaka Metro & District Hubs',
         postedDate: '2026-12-07',
-        deadline: '2026-12-12',
-        ageLimit: '18 - 32 Years',
-        applyUrl: 'https://lged.gov.bd',
-        summary: 'Engineering circular for rural infrastructure supervision, project estimation, and field quality monitoring across Upazila offices in Bangladesh.',
-        applySteps: 'Apply online through the official LGED Teletalk recruitment link and retain the Applicant Copy for MCQ and Written admit card download.'
-      },
-      {
-        id: 'bd-pvt-04',
-        title: 'Management Trainee Officer (MTO) — Sales & Supply Chain',
-        organization: 'Square Group Bangladesh',
-        category: 'Private',
-        vacancies: 25,
-        salary: 'BDT 45,000 - 55,000 + Benefits',
-        qualification: 'BBA / MBA / B.Sc in IPE or Pharmacy',
-        location: 'Dhaka & Chattogram',
-        postedDate: '2026-12-09',
-        deadline: '2026-12-22',
-        ageLimit: 'Max 30 Years',
-        applyUrl: 'https://squaregroup.com',
-        summary: 'Fast-track corporate leadership program for fresh graduates with strong analytical skills, communication fluency, and willingness to travel nationwide.',
-        applySteps: 'Apply online via the official company career portal with an updated PDF CV and recent passport-size photograph.'
+        deadline: '2026-12-25',
+        ageLimit: '18 - 35 Years',
+        applyUrl: 'https://daraz.com.bd',
+        summary: 'Starter preview listing for e-commerce parcel delivery, hub sorting, and customer handover roles.',
+        applySteps: 'Apply via official Daraz Rider recruitment form or visit the nearest Daraz Hub with NID.'
       },
       {
         id: 'bd-ngo-05',
         title: 'Field Officer — Microfinance & Community Development',
-        organization: 'BRAC Bangladesh',
+        organization: 'BRAC Bangladesh (Starter Preview)',
         category: 'NGO',
         vacancies: 300,
         salary: 'BDT 26,000 - 32,000 + Allowances',
@@ -440,13 +597,29 @@
         deadline: '2026-12-14',
         ageLimit: 'Max 35 Years',
         applyUrl: 'https://careers.brac.net',
-        summary: 'NGO circular for community outreach, microfinance portfolio management, and member training across rural and semi-urban branches.',
-        applySteps: 'Register on the BRAC Careers portal, complete your profile, and apply directly before the closing date.'
+        summary: 'Starter preview listing for NGO community outreach and microfinance branch officer roles.',
+        applySteps: 'Register on the BRAC Careers portal and apply directly before the deadline.'
+      },
+      {
+        id: 'bd-pvt-04',
+        title: 'Management Trainee Officer (MTO) — Sales & Supply Chain',
+        organization: 'Square Group Bangladesh (Starter Preview)',
+        category: 'Private',
+        vacancies: 25,
+        salary: 'BDT 45,000 - 55,000 + Benefits',
+        qualification: 'BBA / MBA / B.Sc in IPE or Pharmacy',
+        location: 'Dhaka & Chattogram',
+        postedDate: '2026-12-09',
+        deadline: '2026-12-22',
+        ageLimit: 'Max 30 Years',
+        applyUrl: 'https://squaregroup.com',
+        summary: 'Starter preview listing for corporate management trainee leadership program.',
+        applySteps: 'Apply online via the official company career portal with an updated PDF CV.'
       },
       {
         id: 'bd-it-06',
         title: 'Full-Stack Web Developer (React / Node.js / Python)',
-        organization: 'Dhaka Tech Solutions Ltd.',
+        organization: 'Dhaka Tech Solutions Ltd. (Starter Preview)',
         category: 'IT & Tech',
         vacancies: 8,
         salary: 'BDT 60,000 - 95,000',
@@ -456,44 +629,12 @@
         deadline: '2026-12-29',
         ageLimit: 'Not Restricted',
         applyUrl: 'https://github.com',
-        summary: 'Private IT job circular seeking developers with 1-3 years experience in modern JavaScript, REST APIs, PostgreSQL, and cloud deployment.',
-        applySteps: 'Send your GitHub profile, live portfolio links, and resume via the official career application page.'
-      },
-      {
-        id: 'bd-bank-07',
-        title: 'Probationary Officer (PO) — Retail & SME Banking',
-        organization: 'BRAC Bank PLC',
-        category: 'Bank',
-        vacancies: 40,
-        salary: 'BDT 55,000 (Consolidated during probation)',
-        qualification: '4-Year Graduation with CGPA 3.00+',
-        location: 'Dhaka, Sylhet, Rajshahi',
-        postedDate: '2026-12-05',
-        deadline: '2026-12-19',
-        ageLimit: 'Max 30 Years',
-        applyUrl: 'https://bracbank.com',
-        summary: 'Private commercial bank circular for high-potential graduates interested in SME credit analysis, digital banking, and branch operations.',
-        applySteps: 'Submit your online application via the bank career website. Shortlisted candidates will be invited for an aptitude test.'
-      },
-      {
-        id: 'bd-gov-08',
-        title: 'Assistant Teacher (Primary & Secondary Division)',
-        organization: 'Directorate of Primary Education (DPE)',
-        category: 'Government',
-        vacancies: 450,
-        salary: 'BDT 11,000 - 26,590 (Grade 13)',
-        qualification: 'Honours / Equivalent (Min 2nd Class)',
-        location: 'Dhaka & Khulna Division',
-        postedDate: '2026-12-09',
-        deadline: '2026-12-31',
-        ageLimit: '21 - 32 Years',
-        applyUrl: 'https://dpe.gov.bd',
-        summary: 'Teaching circular for government primary schools. Written MCQ exam followed by district-level viva voce.',
-        applySteps: 'Complete online application on the DPE Teletalk portal and pay the required application fee via Teletalk SMS.'
+        summary: 'Starter preview listing for private software engineering & web development openings.',
+        applySteps: 'Submit resume and portfolio via the official career application page.'
       }
     ];
 
-    const CATEGORIES = ['All', 'Government', 'Private', 'Bank', 'NGO', 'IT & Tech'];
+    const CATEGORIES = ['All', 'Government', 'Private', 'Retail & Sales', 'Security', 'Bank', 'NGO', 'IT & Tech'];
     const PAGE_SIZE = 5;
     const TODAY = new Date();
     TODAY.setHours(0, 0, 0, 0);
@@ -507,7 +648,8 @@
       savedOnly: false,
       savedIds: new Set(),
       page: 1,
-      activeJobId: null
+      activeJobId: null,
+      mobileMenuOpen: false
     };
 
     function loadSavedIds() {
@@ -541,6 +683,8 @@
     function getCategoryStyle(cat) {
       switch (cat) {
         case 'Government': return 'bg-emerald-100 text-emerald-800 border-emerald-200';
+        case 'Retail & Sales': return 'bg-orange-100 text-orange-800 border-orange-200';
+        case 'Security': return 'bg-rose-100 text-rose-800 border-rose-200';
         case 'Bank': return 'bg-blue-100 text-blue-800 border-blue-200';
         case 'Private': return 'bg-purple-100 text-purple-800 border-purple-200';
         case 'NGO': return 'bg-teal-100 text-teal-800 border-teal-200';
@@ -600,6 +744,17 @@
       document.body.removeChild(ta);
     }
 
+    function setMobileMenu(open) {
+      state.mobileMenuOpen = open;
+      const drawer = document.getElementById('mobileMenuDrawer');
+      const btn = document.getElementById('mobileMenuBtn');
+      const icon = document.getElementById('mobileMenuIcon');
+      drawer.classList.toggle('hidden', !open);
+      btn.setAttribute('aria-expanded', String(open));
+      icon.setAttribute('data-lucide', open ? 'x' : 'menu');
+      if (window.lucide) lucide.createIcons();
+    }
+
     function getFilteredJobs() {
       const q = state.search.trim().toLowerCase();
       let list = state.jobs.filter((job) => {
@@ -627,7 +782,7 @@
     function renderStats() {
       const total = state.jobs.length;
       const govt = state.jobs.filter((j) => j.category === 'Government').length;
-      const pvt = state.jobs.filter((j) => j.category === 'Private' || j.category === 'Bank' || j.category === 'IT & Tech').length;
+      const popular = state.jobs.filter((j) => j.category === 'Retail & Sales' || j.category === 'Security').length;
       const urgent = state.jobs.filter((j) => {
         const d = getDaysLeft(j.deadline);
         return d >= 0 && d <= 5;
@@ -635,7 +790,7 @@
 
       document.getElementById('statTotal').textContent = total;
       document.getElementById('statGovt').textContent = govt;
-      document.getElementById('statPrivate').textContent = pvt;
+      document.getElementById('statPopular').textContent = popular;
       document.getElementById('statUrgent').textContent = urgent;
       document.getElementById('savedCountBadge').textContent = state.savedIds.size;
     }
@@ -657,6 +812,27 @@
           >
             <span>${cat}</span>
             <span class="${active ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-500'} px-1.5 py-0.5 rounded-full text-[10px]">${count}</span>
+          </button>
+        `;
+      }).join('');
+
+      // Render Mobile Hamburger Drawer Category Grid
+      const mobileGrid = document.getElementById('mobileNavGrid');
+      mobileGrid.innerHTML = CATEGORIES.map((cat) => {
+        const active = !state.savedOnly && state.category === cat;
+        const count = cat === 'All' ? state.jobs.length : state.jobs.filter((j) => j.category === cat).length;
+        return `
+          <button
+            type="button"
+            data-mobile-cat="${cat}"
+            class="flex items-center justify-between px-3 py-2.5 rounded-xl border text-xs font-semibold transition ${
+              active
+                ? 'bg-brand-700 text-white border-brand-700'
+                : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-brand-400'
+            }"
+          >
+            <span class="truncate">${cat === 'All' ? 'All Jobs' : cat}</span>
+            <span class="${active ? 'bg-white/20 text-white' : 'bg-white text-slate-500'} px-1.5 py-0.5 rounded-md text-[10px] font-bold shrink-0">${count}</span>
           </button>
         `;
       }).join('');
@@ -910,6 +1086,7 @@
       state.page = 1;
       document.getElementById('searchInput').value = '';
       document.getElementById('clearSearchBtn').classList.add('hidden');
+      setMobileMenu(false);
       renderAll();
     }
 
@@ -921,7 +1098,7 @@
       if (window.lucide) lucide.createIcons();
     }
 
-    // Automatically loads ./data/jobs.json updated by GitHub Actions on GitHub Pages
+    // Automatically loads live ./data/jobs.json updated by GitHub Actions on GitHub Pages
     async function tryLoadGitHubPagesJson() {
       if (window.location.hostname && window.location.hostname.endsWith('.github.io')) {
         try {
@@ -934,7 +1111,7 @@
             }
           }
         } catch (e) {
-          // Keep built-in fallback circulars silently
+          // Keep starter fallback circulars until scraper runs
         }
       }
     }
@@ -947,6 +1124,26 @@
 
       renderAll();
       tryLoadGitHubPagesJson();
+
+      // Mobile menu toggle
+      document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+        setMobileMenu(!state.mobileMenuOpen);
+      });
+
+      document.getElementById('mobileUrgentBtn').addEventListener('click', () => {
+        state.savedOnly = false;
+        state.urgentOnly = !state.urgentOnly;
+        state.page = 1;
+        setMobileMenu(false);
+        renderAll();
+      });
+
+      document.getElementById('mobileSavedBtn').addEventListener('click', () => {
+        state.savedOnly = !state.savedOnly;
+        state.page = 1;
+        setMobileMenu(false);
+        renderAll();
+      });
 
       const searchInput = document.getElementById('searchInput');
       const clearSearchBtn = document.getElementById('clearSearchBtn');
@@ -1016,6 +1213,18 @@
       });
 
       document.body.addEventListener('click', (e) => {
+        const mobileCatBtn = e.target.closest('[data-mobile-cat]');
+        if (mobileCatBtn) {
+          state.savedOnly = false;
+          state.category = mobileCatBtn.dataset.mobileCat;
+          state.page = 1;
+          setMobileMenu(false);
+          renderAll();
+          const anchor = document.getElementById('jobFeedAnchor');
+          if (anchor) anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          return;
+        }
+
         const catBtn = e.target.closest('.cat-pill');
         if (catBtn && catBtn.dataset.cat) {
           state.savedOnly = false;
@@ -1061,7 +1270,10 @@
       });
 
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') closeJobModal();
+        if (e.key === 'Escape') {
+          closeJobModal();
+          setMobileMenu(false);
+        }
       });
     });
   </script>
