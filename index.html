@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Job News BD — Bangladesh Govt & Private Job Circulars</title>
+  <meta name="description" content="Job News BD: Daily updated Bangladesh Government, Private, Bank, NGO, and IT job circulars with deadlines and official apply links." />
+
+  <!-- =====================================================================
+       MONETAG SITE VERIFICATION (Step 1)
+       Verified Monetag site meta tag for jobnewsbd.github.io
+       ===================================================================== -->
+  <meta name="monetag" content="2b695e5f329026e40ea02150c725760f">
+
+  <!-- =====================================================================
+       MONETAG GLOBAL AD SCRIPTS (Step 2 - Optional MultiTag / Vignette / Push)
+       Uncomment and replace YOUR_ZONE_ID with your actual Monetag Zone ID
+       ===================================================================== -->
+  <!--
+  <script src="https://alwingulla.com/88/tag.min.js" data-zone="YOUR_MULTITAG_ZONE_ID" async data-cfasync="false"></script>
+  -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .ad-slot-pattern {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(15, 23, 42, 0.025),
+        rgba(15, 23, 42, 0.025) 8px,
+        transparent 8px,
+        transparent 16px
+      );
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-emerald-100 selection:text-emerald-900">
+
+  <!-- Top Utility Bar -->
+  <div class="bg-brand-900 text-emerald-100 text-xs py-1.5 px-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span>Updated Daily &bull; Bangladesh Govt &amp; Private Job Circulars</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span id="todayDateLabel" class="hidden sm:inline text-emerald-200/90"></span>
+        <button id="openSetupTopBtn" type="button" class="underline decoration-emerald-400/60 hover:text-white transition">
+          Monetag &amp; GitHub Setup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Sticky Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <button id="brandHomeBtn" type="button" class="flex items-center gap-2.5 text-left group">
+        <div class="w-9 h-9 rounded-xl bg-brand-700 text-white flex items-center justify-center shadow-sm group-hover:bg-brand-800 transition">
+          <i data-lucide="briefcase" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="font-extrabold text-lg leading-tight tracking-tight text-slate-900">
+            Job News <span class="text-brand-700">BD</span>
+          </div>
+          <div class="text-[11px] text-slate-500 font-medium leading-none mt-0.5">
+            Govt &amp; Private Circulars
+          </div>
+        </div>
+      </button>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-1 text-sm font-medium text-slate-600">
+        <button type="button" data-nav-cat="All" class="nav-cat-btn px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition">All Jobs</button>
+        <button type="button" data-nav-cat="Government" class="nav-cat-btn px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition">Govt Jobs</button>
+        <button type="button" data-nav-cat="Private" class="nav-cat-btn px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition">Private</button>
+        <button type="button" data-nav-cat="Bank" class="nav-cat-btn px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition">Bank</button>
+        <button type="button" data-nav-cat="NGO" class="nav-cat-btn px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition">NGO</button>
+      </nav>
+
+      <!-- Header Actions -->
+      <div class="flex items-center gap-2">
+        <button id="savedFilterBtn" type="button" class="relative inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-200 text-sm font-medium text-slate-700 hover:bg-slate-50 transition">
+          <i data-lucide="bookmark" class="w-4 h-4 text-brand-700"></i>
+          <span class="hidden sm:inline">Saved</span>
+          <span id="savedCountBadge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full text-xs font-semibold bg-brand-100 text-brand-800">0</span>
+        </button>
+        <button id="openSetupBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-brand-700 text-white text-sm font-semibold hover:bg-brand-800 transition shadow-sm">
+          <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Monetag &amp; JSON</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero & Search Section -->
+  <section class="bg-gradient-to-br from-brand-900 via-brand-800 to-slate-900 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-medium text-emerald-200 mb-3">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+          <span>Auto-Sync Ready for GitHub Pages + Facebook Page</span>
+        </div>
+        <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+          Find Verified Bangladesh Govt &amp; Private Job Circulars
+        </h1>
+        <p class="mt-2 text-sm sm:text-base text-emerald-100/85 max-w-2xl">
+          Search latest government ministries, banks, NGOs, and private company openings across Bangladesh with clear deadlines, qualifications, and direct apply info.
+        </p>
+
+        <!-- Search Bar -->
+        <div class="mt-5 flex flex-col sm:flex-row gap-2.5">
+          <div class="relative flex-1">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="Search post, organization, district, or degree (e.g. Bank, Dhaka, BCS, HSC)..."
+              class="w-full pl-10 pr-10 py-3 rounded-xl bg-white text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400 shadow-sm"
+            />
+            <button id="clearSearchBtn" type="button" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1" aria-label="Clear search">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <select id="sortSelect" aria-label="Sort jobs" class="px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-400 cursor-pointer">
+            <option value="latest" class="text-slate-900">Sort: Latest Posted</option>
+            <option value="deadline" class="text-slate-900">Sort: Deadline Soonest</option>
+            <option value="vacancies" class="text-slate-900">Sort: Most Vacancies</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Quick Stats Strip -->
+      <div class="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="rounded-xl bg-white/10 border border-white/10 px-4 py-3">
+          <div class="text-xs text-emerald-200/80 font-medium">Total Circulars</div>
+          <div id="statTotal" class="text-xl sm:text-2xl font-extrabold mt-0.5">0</div>
+        </div>
+        <div class="rounded-xl bg-white/10 border border-white/10 px-4 py-3">
+          <div class="text-xs text-emerald-200/80 font-medium">Government Jobs</div>
+          <div id="statGovt" class="text-xl sm:text-2xl font-extrabold mt-0.5">0</div>
+        </div>
+        <div class="rounded-xl bg-white/10 border border-white/10 px-4 py-3">
+          <div class="text-xs text-emerald-200/80 font-medium">Private &amp; Bank</div>
+          <div id="statPrivate" class="text-xl sm:text-2xl font-extrabold mt-0.5">0</div>
+        </div>
+        <div class="rounded-xl bg-white/10 border border-white/10 px-4 py-3">
+          <div class="text-xs text-amber-200/90 font-medium">Closing Within 5 Days</div>
+          <div id="statUrgent" class="text-xl sm:text-2xl font-extrabold text-amber-300 mt-0.5">0</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MONETAG AD SLOT #1: Top Leaderboard Banner -->
+  <div id="monetag-slot-top" class="monetag-slot-wrapper max-w-7xl w-full mx-auto px-4 sm:px-6 pt-5">
+    <div class="ad-slot-pattern rounded-xl border border-dashed border-slate-300 bg-white px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+      <div class="flex items-center gap-2.5">
+        <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-bold uppercase tracking-wider">Ad</span>
+        <div>
+          <p class="text-xs font-semibold text-slate-700">Monetag Top Banner Slot (728&times;90 / Mobile 320&times;100)</p>
+          <p class="text-[11px] text-slate-500">Paste your Monetag Banner or Native script inside <code class="bg-slate-100 px-1 rounded">#monetag-slot-top</code></p>
+        </div>
+      </div>
+      <button type="button" data-open-monetag="true" class="text-xs font-semibold text-brand-700 hover:text-brand-800 underline shrink-0">
+        Configure Zone ID
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+    <!-- Category Filter Pills + Urgent Filter -->
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+      <div id="categoryPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        <!-- Rendered by JS -->
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="urgentOnlyBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:border-amber-400 hover:text-amber-700 transition">
+          <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+          <span>Closing Soon</span>
+        </button>
+        <button id="resetFiltersBtn" type="button" class="hidden text-xs font-semibold text-brand-700 hover:underline px-2 py-1">
+          Reset
+        </button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Job Feed Column -->
+      <div class="lg:col-span-8 space-y-4">
+        <div class="flex items-center justify-between text-xs text-slate-500">
+          <span id="resultsMeta">Showing 0 circulars</span>
+          <span class="inline-flex items-center gap-1 text-slate-400">
+            <i data-lucide="database" class="w-3.5 h-3.5"></i>
+            <span id="dataSourceLabel">Sample Dataset (Ready for jobs.json)</span>
+          </span>
+        </div>
+
+        <div id="jobListContainer" class="space-y-3.5">
+          <!-- Job Cards + In-Feed Monetag Ad rendered here -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden bg-white rounded-2xl border border-slate-200 p-10 text-center">
+          <div class="w-12 h-12 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+            <i data-lucide="search-x" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-bold text-slate-800 text-base">No matching job circulars found</h3>
+          <p class="text-sm text-slate-500 mt-1">Try clearing your search keyword or switching categories.</p>
+          <button id="emptyResetBtn" type="button" class="mt-4 px-4 py-2 rounded-lg bg-brand-700 text-white text-sm font-semibold hover:bg-brand-800 transition">
+            Show All Circulars
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Sidebar -->
+      <aside class="lg:col-span-4 space-y-5 lg:sticky lg:top-20">
+        <!-- MONETAG AD SLOT #2: Sidebar Rectangle -->
+        <div id="monetag-slot-sidebar" class="monetag-slot-wrapper">
+          <div class="ad-slot-pattern rounded-2xl border border-dashed border-slate-300 bg-white p-5 text-center">
+            <span class="inline-block px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-bold uppercase tracking-wider mb-2">Monetag Ad</span>
+            <h3 class="text-sm font-bold text-slate-700">Sidebar Native / Banner (300&times;250)</h3>
+            <p class="text-xs text-slate-500 mt-1">High-visibility desktop &amp; mobile slot. Paste your Monetag script inside <code class="bg-slate-100 px-1 rounded">#monetag-slot-sidebar</code>.</p>
+            <button type="button" data-open-monetag="true" class="mt-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700 transition">
+              <i data-lucide="code-2" class="w-3.5 h-3.5"></i>
+              View Integration Code
+            </button>
+          </div>
+        </div>
+
+        <!-- Deadlines Watchlist Widget -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="font-bold text-slate-900 text-sm flex items-center gap-2">
+              <i data-lucide="flame" class="w-4 h-4 text-amber-500"></i>
+              <span>Upcoming Deadlines</span>
+            </h2>
+            <span class="text-[11px] font-semibold text-slate-400">Next 7 Days</span>
+          </div>
+          <div id="urgentSidebarList" class="space-y-2.5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Facebook Page Auto-Post Card -->
+        <div class="bg-gradient-to-br from-blue-600 to-blue-700 text-white rounded-2xl p-5 shadow-sm">
+          <div class="flex items-center gap-2.5 mb-2">
+            <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center">
+              <i data-lucide="share-2" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h2 class="font-bold text-sm leading-tight">Job News BD on Facebook</h2>
+              <p class="text-xs text-blue-100">Auto-posted daily via Meta Graph API</p>
+            </div>
+          </div>
+          <p class="text-xs text-blue-100/90 leading-relaxed mt-2">
+            Open any job circular to copy a ready-to-publish Facebook post caption with deadline, vacancy, and hashtags—or connect GitHub Actions to post automatically.
+          </p>
+          <button id="sidebarAddJobBtn" type="button" class="mt-3.5 w-full py-2 px-3 rounded-xl bg-white text-blue-700 font-semibold text-xs hover:bg-blue-50 transition flex items-center justify-center gap-1.5">
+            <i data-lucide="plus-circle" class="w-4 h-4"></i>
+            <span>Add / Test a Job Circular</span>
+          </button>
+        </div>
+
+        <!-- Category Summary -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <h2 class="font-bold text-slate-900 text-sm mb-3">Browse by Sector</h2>
+          <div id="sectorCountsList" class="space-y-2 text-sm">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Sticky Bottom Mobile Monetag Bar (Dismissible) -->
+  <div id="monetag-slot-sticky" class="monetag-slot-wrapper sticky bottom-0 z-20 bg-white/95 backdrop-blur border-t border-slate-200 px-4 py-2 shadow-lg sm:hidden">
+    <div class="flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-bold uppercase shrink-0">Ad</span>
+        <span class="text-xs font-medium text-slate-700 truncate">Monetag Mobile Sticky / In-Page Push Slot</span>
+      </div>
+      <button id="closeStickyAdBtn" type="button" class="p-1 text-slate-400 hover:text-slate-600 shrink-0" aria-label="Close ad bar">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-400 text-xs mt-12 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <div class="font-bold text-white text-sm">Job News BD</div>
+        <p class="mt-1 text-slate-400">Free static job circular portal hosted on GitHub Pages. Always verify official notices before applying.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-4">
+        <button type="button" data-open-monetag="true" class="hover:text-white transition">Monetag Ad Guide</button>
+        <button id="footerDownloadJsonBtn" type="button" class="hover:text-white transition">Download jobs.json</button>
+        <span class="text-slate-500">&copy; 2026 Job News BD</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Job Detail Modal -->
+  <div id="jobModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <div id="modalBadges" class="flex flex-wrap items-center gap-2 mb-1.5"></div>
+          <h2 id="modalTitle" class="text-lg sm:text-xl font-extrabold text-slate-900 leading-snug"></h2>
+          <p id="modalOrg" class="text-sm font-medium text-brand-700 mt-0.5"></p>
+        </div>
+        <button id="closeJobModalBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition shrink-0" aria-label="Close modal">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-5">
+        <!-- Key Metadata Grid -->
+        <div id="modalMetaGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+
+        <!-- Circular Summary -->
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Circular Summary &amp; Requirements</h3>
+          <p id="modalSummary" class="text-sm text-slate-700 leading-relaxed"></p>
+        </div>
+
+        <!-- How to Apply -->
+        <div class="rounded-xl bg-emerald-50 border border-emerald-200/80 p-4">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-brand-800 mb-1.5 flex items-center gap-1.5">
+            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+            <span>Application Process</span>
+          </h3>
+          <p id="modalApplySteps" class="text-sm text-emerald-950 leading-relaxed"></p>
+        </div>
+
+        <!-- Ready-to-Post Facebook Caption Preview -->
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-4">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
+              <i data-lucide="facebook" class="w-3.5 h-3.5 text-blue-600"></i>
+              <span>Auto Facebook Post Preview</span>
+            </span>
+            <button id="copyFbCaptionBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700 transition">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              <span>Copy FB Post</span>
+            </button>
+          </div>
+          <pre id="modalFbCaption" class="text-xs text-slate-700 whitespace-pre-wrap font-sans leading-relaxed bg-white p-3 rounded-lg border border-slate-200"></pre>
+        </div>
+      </div>
+
+      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
+        <button id="modalSaveBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 text-sm font-semibold hover:bg-slate-100 transition">
+          <i data-lucide="bookmark" class="w-4 h-4"></i>
+          <span>Save Circular</span>
+        </button>
+        <a id="modalApplyLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-brand-700 text-white text-sm font-semibold hover:bg-brand-800 transition shadow-sm">
+          <span>Official Portal / Apply</span>
+          <i data-lucide="external-link" class="w-4 h-4"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Monetag, JSON & Demo Job Setup Modal -->
+  <div id="setupModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-900">Job News BD — Monetag &amp; GitHub Setup</h2>
+          <p class="text-xs text-slate-500">Configure Monetag ads, test jobs.json import, or add a circular</p>
+        </div>
+        <button id="closeSetupModalBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition" aria-label="Close setup modal">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Tabs -->
+      <div class="px-5 pt-3 border-b border-slate-200 flex gap-4 text-sm font-semibold">
+        <button type="button" data-setup-tab="monetag" class="setup-tab-btn pb-2.5 border-b-2 border-brand-700 text-brand-700">Monetag Ads</button>
+        <button type="button" data-setup-tab="json" class="setup-tab-btn pb-2.5 border-b-2 border-transparent text-slate-500 hover:text-slate-800">GitHub jobs.json</button>
+        <button type="button" data-setup-tab="add" class="setup-tab-btn pb-2.5 border-b-2 border-transparent text-slate-500 hover:text-slate-800">Add Job</button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-4">
+        <!-- Tab 1: Monetag -->
+        <div id="tabPanel-monetag" class="space-y-4">
+          <div class="flex items-center justify-between p-3.5 rounded-xl bg-amber-50 border border-amber-200">
+            <div>
+              <div class="text-sm font-bold text-amber-900">Ad Placeholder Visibility</div>
+              <div class="text-xs text-amber-800/90">Toggle visual ad slot guides on the page</div>
+            </div>
+            <button id="toggleAdSlotsBtn" type="button" class="px-3.5 py-1.5 rounded-lg bg-amber-600 text-white text-xs font-bold hover:bg-amber-700 transition">
+              Hide Placeholders
+            </button>
+          </div>
+
+          <div class="space-y-3 text-sm text-slate-700">
+            <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50">
+              <div class="font-bold text-slate-900 mb-1">1. Verify your GitHub Pages site in Monetag</div>
+              <p class="text-xs text-slate-600 mb-2">In Monetag Dashboard &rarr; Sites &rarr; Add Site (e.g. <code class="bg-white px-1 py-0.5 rounded border">jobnewsbd.github.io</code>), copy the meta tag and replace it inside <code class="bg-white px-1 py-0.5 rounded border">&lt;head&gt;</code>:</p>
+              <div class="relative">
+                <pre id="monetagMetaSnippet" class="text-xs bg-slate-900 text-emerald-300 p-3 rounded-lg overflow-x-auto">&lt;meta name="monetag" content="2b695e5f329026e40ea02150c725760f"&gt;</pre>
+                <button type="button" data-copy-target="monetagMetaSnippet" class="absolute top-2 right-2 px-2 py-1 rounded bg-white/15 text-white text-[11px] hover:bg-white/25 transition">Copy</button>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50">
+              <div class="font-bold text-slate-900 mb-1">2. Enable MultiTag / Vignette / In-Page Push</div>
+              <p class="text-xs text-slate-600 mb-2">Uncomment the Monetag script in <code class="bg-white px-1 py-0.5 rounded border">&lt;head&gt;</code> and put your Zone ID. MultiTag automatically serves the highest-CPM formats for BD traffic:</p>
+              <div class="relative">
+                <pre id="monetagScriptSnippet" class="text-xs bg-slate-900 text-emerald-300 p-3 rounded-lg overflow-x-auto">&lt;script src="https://alwingulla.com/88/tag.min.js" data-zone="YOUR_ZONE_ID" async data-cfasync="false"&gt;&lt;/script&gt;</pre>
+                <button type="button" data-copy-target="monetagScriptSnippet" class="absolute top-2 right-2 px-2 py-1 rounded bg-white/15 text-white text-[11px] hover:bg-white/25 transition">Copy</button>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50">
+              <div class="font-bold text-slate-900 mb-1">3. Ready Ad Slots in This Layout</div>
+              <ul class="text-xs text-slate-600 list-disc pl-4 space-y-1">
+                <li><strong>#monetag-slot-top</strong> — Top leaderboard banner below the search bar</li>
+                <li><strong>In-Feed Native Slot</strong> — Automatically appears after every 4th job circular</li>
+                <li><strong>#monetag-slot-sidebar</strong> — Sticky 300&times;250 rectangle in right sidebar</li>
+                <li><strong>#monetag-slot-sticky</strong> — Dismissible bottom bar on mobile screens</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: JSON Import/Export -->
+        <div id="tabPanel-json" class="hidden space-y-4">
+          <p class="text-xs text-slate-600 leading-relaxed">
+            When hosted on <strong>GitHub Pages</strong>, this page automatically checks for <code class="bg-slate-100 px-1.5 py-0.5 rounded">./data/jobs.json</code> updated by your GitHub Actions scraper. You can download the exact JSON template below or test importing a JSON file right now.
+          </p>
+          <div class="flex flex-wrap gap-2.5">
+            <button id="downloadJsonBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-700 text-white text-xs font-semibold hover:bg-brand-800 transition">
+              <i data-lucide="download" class="w-4 h-4"></i>
+              <span>Download jobs.json Template</span>
+            </button>
+            <label class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 text-xs font-semibold hover:bg-slate-50 transition cursor-pointer">
+              <i data-lucide="upload" class="w-4 h-4"></i>
+              <span>Import jobs.json</span>
+              <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" />
+            </label>
+          </div>
+          <div>
+            <div class="text-xs font-bold text-slate-700 mb-1.5">Expected JSON Schema (for Python Scraper)</div>
+            <pre class="text-[11px] bg-slate-900 text-emerald-300 p-3.5 rounded-xl overflow-x-auto leading-relaxed">[
+  {
+    "id": "job-101",
+    "title": "Assistant Programmer (9th Grade)",
+    "organization": "Bangladesh Public Service Commission (BPSC)",
+    "category": "Government",
+    "vacancies": 45,
+    "salary": "BDT 22,000 - 53,060",
+    "qualification": "B.Sc in CSE / EEE / IT",
+    "location": "Dhaka / Nationwide",
+    "postedDate": "2026-12-08",
+    "deadline": "2026-12-28",
+    "applyUrl": "https://bpsc.gov.bd",
+    "summary": "Official circular details...",
+    "applySteps": "Apply online via Teletalk portal..."
+  }
+]</pre>
+          </div>
+        </div>
+
+        <!-- Tab 3: Add Job Form -->
+        <div id="tabPanel-add" class="hidden">
+          <form id="addJobForm" class="space-y-3 text-sm">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Job Title *</label>
+                <input name="title" required type="text" placeholder="e.g. Junior Officer (General)" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Organization *</label>
+                <input name="organization" required type="text" placeholder="e.g. Sonali Bank PLC" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Category *</label>
+                <select name="category" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-500">
+                  <option value="Government">Government</option>
+                  <option value="Private">Private</option>
+                  <option value="Bank">Bank</option>
+                  <option value="NGO">NGO</option>
+                  <option value="IT & Tech">IT &amp; Tech</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Vacancies *</label>
+                <input name="vacancies" required type="number" min="1" value="10" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Qualification *</label>
+                <input name="qualification" required type="text" placeholder="e.g. Honours / Masters" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Deadline *</label>
+                <input name="deadline" required type="date" value="2026-12-30" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Salary</label>
+                <input name="salary" type="text" placeholder="e.g. BDT 25,000 - 40,000" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Location</label>
+                <input name="location" type="text" value="Dhaka, Bangladesh" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Official Apply URL</label>
+              <input name="applyUrl" type="url" value="https://teletalk.com.bd" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Short Summary</label>
+              <textarea name="summary" rows="2" placeholder="Key circular requirements, age limit, and exam info..." class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"></textarea>
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-brand-700 text-white font-bold text-sm hover:bg-brand-800 transition">
+              Publish Circular to Feed
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-2">
+    <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toastText">Copied!</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // SAMPLE INITIAL DATA (Automatically overridden by ./data/jobs.json on GitHub Pages)
+    // =========================================================================
+    const SAMPLE_JOBS = [
+      {
+        id: 'bd-gov-01',
+        title: 'Assistant Director & Officer (Combined Recruitment)',
+        organization: 'Bangladesh Bank — Bankers Selection Committee (Sample)',
+        category: 'Bank',
+        vacancies: 220,
+        salary: 'BDT 22,000 - 53,060 (Grade 9)',
+        qualification: '4-Year Honours / Masters in any discipline',
+        location: 'Nationwide, Bangladesh',
+        postedDate: '2026-12-08',
+        deadline: '2026-12-13',
+        ageLimit: '21 - 32 Years',
+        applyUrl: 'https://erecruitment.bb.org.bd',
+        summary: 'Sample circular demonstrating a combined state-owned bank recruitment notice. Candidates must have at least two first divisions/classes and no third division in any public examination.',
+        applySteps: 'Submit online application through Bangladesh Bank eRecruitment portal with CV Identification Number and pay exam fee via mobile financial service.'
+      },
+      {
+        id: 'bd-gov-02',
+        title: 'Office Assistant-cum-Computer Typist & Data Entry Operator',
+        organization: 'Ministry of Public Administration (Sample)',
+        category: 'Government',
+        vacancies: 148,
+        salary: 'BDT 9,300 - 22,490 (Grade 16)',
+        qualification: 'HSC / Equivalent + Computer Typing Speed',
+        location: 'Dhaka Secretariat',
+        postedDate: '2026-12-09',
+        deadline: '2026-12-26',
+        ageLimit: '18 - 32 Years',
+        applyUrl: 'https://mopa.gov.bd',
+        summary: 'Sample government circular for Grade 16 administrative and computer operator roles. Minimum typing speed of 20 WPM in Bangla and 20 WPM in English required.',
+        applySteps: 'Fill out the online Teletalk application form, upload 300x300 photo and 300x80 signature, then confirm fee via Teletalk prepaid SMS within 72 hours.'
+      },
+      {
+        id: 'bd-gov-03',
+        title: 'Sub-Assistant Engineer (Civil / Electrical)',
+        organization: 'Local Government Engineering Department — LGED (Sample)',
+        category: 'Government',
+        vacancies: 95,
+        salary: 'BDT 16,000 - 38,640 (Grade 10)',
+        qualification: 'Diploma in Civil / Electrical Engineering',
+        location: 'District & Upazila Offices',
+        postedDate: '2026-12-07',
+        deadline: '2026-12-12',
+        ageLimit: '18 - 32 Years',
+        applyUrl: 'https://lged.gov.bd',
+        summary: 'Sample engineering circular for rural infrastructure supervision, project estimation, and field quality monitoring across Upazila offices in Bangladesh.',
+        applySteps: 'Apply online through the official LGED Teletalk recruitment link and retain the Applicant Copy for MCQ and Written admit card download.'
+      },
+      {
+        id: 'bd-pvt-04',
+        title: 'Management Trainee Officer (MTO) — Sales & Supply Chain',
+        organization: 'Square Group Bangladesh (Sample)',
+        category: 'Private',
+        vacancies: 25,
+        salary: 'BDT 45,000 - 55,000 + Benefits',
+        qualification: 'BBA / MBA / B.Sc in IPE or Pharmacy',
+        location: 'Dhaka & Chattogram',
+        postedDate: '2026-12-09',
+        deadline: '2026-12-22',
+        ageLimit: 'Max 30 Years',
+        applyUrl: 'https://squaregroup.com',
+        summary: 'Sample fast-track corporate leadership program for fresh graduates with strong analytical skills, communication fluency, and willingness to travel nationwide.',
+        applySteps: 'Apply online via the official company career portal with an updated PDF CV and recent passport-size photograph.'
+      },
+      {
+        id: 'bd-ngo-05',
+        title: 'Field Officer — Microfinance & Community Development',
+        organization: 'BRAC Bangladesh (Sample)',
+        category: 'NGO',
+        vacancies: 300,
+        salary: 'BDT 26,000 - 32,000 + Allowances',
+        qualification: 'Graduation / Masters in any subject',
+        location: 'All Districts, Bangladesh',
+        postedDate: '2026-12-06',
+        deadline: '2026-12-14',
+        ageLimit: 'Max 35 Years',
+        applyUrl: 'https://careers.brac.net',
+        summary: 'Sample NGO circular for community outreach, microfinance portfolio management, and member training across rural and semi-urban branches.',
+        applySteps: 'Register on the BRAC Careers portal, complete your profile, and apply directly before the closing date.'
+      },
+      {
+        id: 'bd-it-06',
+        title: 'Full-Stack Web Developer (React / Node.js / Python)',
+        organization: 'Dhaka Tech Solutions Ltd. (Sample)',
+        category: 'IT & Tech',
+        vacancies: 8,
+        salary: 'BDT 60,000 - 95,000',
+        qualification: 'B.Sc in CSE / SWE or Proven Portfolio',
+        location: 'Banani, Dhaka (Hybrid)',
+        postedDate: '2026-12-08',
+        deadline: '2026-12-29',
+        ageLimit: 'Not Restricted',
+        applyUrl: 'https://github.com',
+        summary: 'Sample private IT job circular seeking developers with 1-3 years experience in modern JavaScript, REST APIs, PostgreSQL, and cloud deployment.',
+        applySteps: 'Send your GitHub profile, live portfolio links, and resume via the official career application page.'
+      },
+      {
+        id: 'bd-bank-07',
+        title: 'Probationary Officer (PO) — Retail & SME Banking',
+        organization: 'BRAC Bank PLC (Sample)',
+        category: 'Bank',
+        vacancies: 40,
+        salary: 'BDT 55,000 (Consolidated during probation)',
+        qualification: '4-Year Graduation with CGPA 3.00+',
+        location: 'Dhaka, Sylhet, Rajshahi',
+        postedDate: '2026-12-05',
+        deadline: '2026-12-19',
+        ageLimit: 'Max 30 Years',
+        applyUrl: 'https://bracbank.com',
+        summary: 'Sample private commercial bank circular for high-potential graduates interested in SME credit analysis, digital banking, and branch operations.',
+        applySteps: 'Submit your online application via the bank career website. Shortlisted candidates will be invited for an aptitude test.'
+      },
+      {
+        id: 'bd-gov-08',
+        title: 'Assistant Teacher (Primary & Secondary Division)',
+        organization: 'Directorate of Primary Education — DPE (Sample)',
+        category: 'Government',
+        vacancies: 450,
+        salary: 'BDT 11,000 - 26,590 (Grade 13)',
+        qualification: 'Honours / Equivalent (Min 2nd Class)',
+        location: 'Dhaka & Khulna Division',
+        postedDate: '2026-12-09',
+        deadline: '2026-12-31',
+        ageLimit: '21 - 32 Years',
+        applyUrl: 'https://dpe.gov.bd',
+        summary: 'Sample teaching circular for government primary schools. Written MCQ exam followed by district-level viva voce.',
+        applySteps: 'Complete online application on the DPE Teletalk portal and pay the required application fee via Teletalk SMS.'
+      }
+    ];
+
+    const CATEGORIES = ['All', 'Government', 'Private', 'Bank', 'NGO', 'IT & Tech'];
+    const TODAY = new Date('2026-12-09T00:00:00');
+
+    // App State
+    const state = {
+      jobs: [...SAMPLE_JOBS],
+      search: '',
+      category: 'All',
+      sort: 'latest',
+      urgentOnly: false,
+      savedOnly: false,
+      savedIds: new Set(),
+      showAdSlots: true,
+      activeJobId: null,
+      dataSource: 'Sample Dataset (Ready for jobs.json)'
+    };
+
+    // Safe localStorage helpers
+    function loadSavedIds() {
+      try {
+        const raw = localStorage.getItem('jobnewsbd_saved_ids');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) state.savedIds = new Set(parsed);
+        }
+      } catch (e) { /* ignore sandbox storage restrictions */ }
+    }
+
+    function persistSavedIds() {
+      try {
+        localStorage.setItem('jobnewsbd_saved_ids', JSON.stringify(Array.from(state.savedIds)));
+      } catch (e) { /* ignore */ }
+    }
+
+    function getDaysLeft(deadlineStr) {
+      const target = new Date(deadlineStr + 'T00:00:00');
+      if (isNaN(target.getTime())) return 99;
+      return Math.ceil((target - TODAY) / (1000 * 60 * 60 * 24));
+    }
+
+    function formatDate(dateStr) {
+      const d = new Date(dateStr + 'T00:00:00');
+      if (isNaN(d.getTime())) return dateStr;
+      return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+    }
+
+    function getCategoryStyle(cat) {
+      switch (cat) {
+        case 'Government': return 'bg-emerald-100 text-emerald-800 border-emerald-200';
+        case 'Bank': return 'bg-blue-100 text-blue-800 border-blue-200';
+        case 'Private': return 'bg-purple-100 text-purple-800 border-purple-200';
+        case 'NGO': return 'bg-teal-100 text-teal-800 border-teal-200';
+        case 'IT & Tech': return 'bg-indigo-100 text-indigo-800 border-indigo-200';
+        default: return 'bg-slate-100 text-slate-700 border-slate-200';
+      }
+    }
+
+    function buildFbCaption(job) {
+      return [
+        `📢 NEW JOB CIRCULAR: ${job.title}`,
+        `🏢 Organization: ${job.organization}`,
+        `📂 Category: ${job.category} Job`,
+        `👥 Vacancies: ${job.vacancies}`,
+        `🎓 Qualification: ${job.qualification}`,
+        `💰 Salary: ${job.salary || 'Negotiable / As per Govt Scale'}`,
+        `📍 Location: ${job.location}`,
+        `⏰ Deadline: ${formatDate(job.deadline)}`,
+        ``,
+        `🔗 Full Details & Apply Link:`,
+        `${job.applyUrl}`,
+        ``,
+        `#JobNewsBD #BDJobs #${job.category.replace(/[^a-zA-Z]/g, '')}Job #BangladeshJobs`
+      ].join('\n');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const text = document.getElementById('toastText');
+      text.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.add('hidden'), 2400);
+    }
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (e) {
+        showToast('Could not copy automatically');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function getFilteredJobs() {
+      const q = state.search.trim().toLowerCase();
+      let list = state.jobs.filter((job) => {
+        if (state.savedOnly && !state.savedIds.has(job.id)) return false;
+        if (state.category !== 'All' && job.category !== state.category) return false;
+        if (state.urgentOnly) {
+          const days = getDaysLeft(job.deadline);
+          if (days < 0 || days > 5) return false;
+        }
+        if (q) {
+          const hay = `${job.title} ${job.organization} ${job.category} ${job.qualification} ${job.location}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      list.sort((a, b) => {
+        if (state.sort === 'deadline') return getDaysLeft(a.deadline) - getDaysLeft(b.deadline);
+        if (state.sort === 'vacancies') return (Number(b.vacancies) || 0) - (Number(a.vacancies) || 0);
+        return new Date(b.postedDate) - new Date(a.postedDate);
+      });
+      return list;
+    }
+
+    function renderStats() {
+      const total = state.jobs.length;
+      const govt = state.jobs.filter((j) => j.category === 'Government').length;
+      const pvt = state.jobs.filter((j) => j.category === 'Private' || j.category === 'Bank' || j.category === 'IT & Tech').length;
+      const urgent = state.jobs.filter((j) => {
+        const d = getDaysLeft(j.deadline);
+        return d >= 0 && d <= 5;
+      }).length;
+
+      document.getElementById('statTotal').textContent = total;
+      document.getElementById('statGovt').textContent = govt;
+      document.getElementById('statPrivate').textContent = pvt;
+      document.getElementById('statUrgent').textContent = urgent;
+      document.getElementById('savedCountBadge').textContent = state.savedIds.size;
+      document.getElementById('dataSourceLabel').textContent = state.dataSource;
+    }
+
+    function renderCategoryPills() {
+      const container = document.getElementById('categoryPills');
+      container.innerHTML = CATEGORIES.map((cat) => {
+        const active = !state.savedOnly && state.category === cat;
+        const count = cat === 'All' ? state.jobs.length : state.jobs.filter((j) => j.category === cat).length;
+        return `
+          <button
+            type="button"
+            data-cat="${cat}"
+            class="cat-pill shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold border transition ${
+              active
+                ? 'bg-brand-700 text-white border-brand-700 shadow-sm'
+                : 'bg-white text-slate-700 border-slate-200 hover:border-brand-500 hover:text-brand-700'
+            }"
+          >
+            <span>${cat}</span>
+            <span class="${active ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-500'} px-1.5 py-0.5 rounded-full text-[10px]">${count}</span>
+          </button>
+        `;
+      }).join('');
+
+      // Sync top nav active highlight
+      document.querySelectorAll('.nav-cat-btn').forEach((btn) => {
+        const isActive = !state.savedOnly && btn.dataset.navCat === state.category;
+        btn.classList.toggle('bg-brand-50', isActive);
+        btn.classList.toggle('text-brand-700', isActive);
+      });
+
+      // Saved button state
+      const savedBtn = document.getElementById('savedFilterBtn');
+      savedBtn.classList.toggle('border-brand-600', state.savedOnly);
+      savedBtn.classList.toggle('bg-brand-50', state.savedOnly);
+
+      // Urgent button state
+      const urgentBtn = document.getElementById('urgentOnlyBtn');
+      urgentBtn.classList.toggle('bg-amber-50', state.urgentOnly);
+      urgentBtn.classList.toggle('border-amber-400', state.urgentOnly);
+      urgentBtn.classList.toggle('text-amber-800', state.urgentOnly);
+
+      // Reset button visibility
+      const hasFilter = state.search.trim() !== '' || state.category !== 'All' || state.urgentOnly || state.savedOnly;
+      document.getElementById('resetFiltersBtn').classList.toggle('hidden', !hasFilter);
+    }
+
+    function renderSidebar() {
+      // Upcoming Deadlines
+      const upcoming = [...state.jobs]
+        .filter((j) => getDaysLeft(j.deadline) >= 0)
+        .sort((a, b) => getDaysLeft(a.deadline) - getDaysLeft(b.deadline))
+        .slice(0, 4);
+
+      const urgentList = document.getElementById('urgentSidebarList');
+      urgentList.innerHTML = upcoming.map((job) => {
+        const days = getDaysLeft(job.deadline);
+        const badgeClass = days <= 3 ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-800';
+        return `
+          <button type="button" data-open-job="${job.id}" class="w-full text-left p-2.5 rounded-xl border border-slate-100 hover:border-brand-200 hover:bg-brand-50/40 transition block">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-slate-800 line-clamp-1">${job.title}</span>
+              <span class="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full ${badgeClass}">${days === 0 ? 'Today' : days + 'd left'}</span>
+            </div>
+            <div class="text-[11px] text-slate-500 mt-0.5 truncate">${job.organization}</div>
+          </button>
+        `;
+      }).join('');
+
+      // Sector Counts
+      const sectorList = document.getElementById('sectorCountsList');
+      sectorList.innerHTML = CATEGORIES.filter((c) => c !== 'All').map((cat) => {
+        const count = state.jobs.filter((j) => j.category === cat).length;
+        return `
+          <button type="button" data-cat="${cat}" class="cat-pill w-full flex items-center justify-between px-3 py-2 rounded-xl hover:bg-slate-50 transition text-left">
+            <span class="text-xs font-semibold text-slate-700">${cat} Circulars</span>
+            <span class="text-xs font-bold text-brand-700 bg-brand-50 px-2 py-0.5 rounded-md">${count}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderJobs() {
+      const jobs = getFilteredJobs();
+      const container = document.getElementById('jobListContainer');
+      const emptyState = document.getElementById('emptyState');
+
+      const filterDesc = state.savedOnly ? 'saved circulars' : (state.category === 'All' ? 'circulars' : `${state.category.toLowerCase()} circulars`);
+      document.getElementById('resultsMeta').textContent = `Showing ${jobs.length} ${filterDesc}`;
+
+      if (jobs.length === 0) {
+        container.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      const htmlParts = [];
+
+      jobs.forEach((job, idx) => {
+        const days = getDaysLeft(job.deadline);
+        const isSaved = state.savedIds.has(job.id);
+        let deadlineBadge = `<span class="text-xs font-semibold text-slate-600">${formatDate(job.deadline)}</span>`;
+        if (days < 0) {
+          deadlineBadge = `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-500">Expired</span>`;
+        } else if (days <= 5) {
+          deadlineBadge = `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-700">${days === 0 ? 'Closes Today' : days + ' days left'}</span>`;
+        }
+
+        htmlParts.push(`
+          <article class="bg-white rounded-2xl border border-slate-200 hover:border-brand-400 hover:shadow-md transition p-4 sm:p-5">
+            <div class="flex items-start justify-between gap-3">
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-2 mb-2">
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${getCategoryStyle(job.category)}">${job.category}</span>
+                  ${deadlineBadge}
+                  <span class="text-[11px] text-slate-400">Posted ${formatDate(job.postedDate)}</span>
+                </div>
+                <h3 class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug">
+                  <button type="button" data-open-job="${job.id}" class="text-left hover:text-brand-700 transition">
+                    ${job.title}
+                  </button>
+                </h3>
+                <p class="text-xs sm:text-sm font-semibold text-brand-700 mt-0.5">${job.organization}</p>
+              </div>
+              <button
+                type="button"
+                data-toggle-save="${job.id}"
+                aria-label="Save job"
+                class="p-2 rounded-xl border transition shrink-0 ${
+                  isSaved
+                    ? 'bg-brand-50 border-brand-300 text-brand-700'
+                    : 'bg-white border-slate-200 text-slate-400 hover:text-brand-700 hover:border-brand-300'
+                }"
+              >
+                <i data-lucide="bookmark" class="w-4 h-4 ${isSaved ? 'fill-current' : ''}"></i>
+              </button>
+            </div>
+
+            <div class="mt-3.5 grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs text-slate-600 bg-slate-50 rounded-xl p-3 border border-slate-100">
+              <div class="flex items-center gap-1.5 truncate">
+                <i data-lucide="users" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
+                <span class="truncate"><strong>Vacancies:</strong> ${job.vacancies}</span>
+              </div>
+              <div class="flex items-center gap-1.5 truncate">
+                <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
+                <span class="truncate">${job.qualification}</span>
+              </div>
+              <div class="flex items-center gap-1.5 truncate">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
+                <span class="truncate">${job.location}</span>
+              </div>
+            </div>
+
+            <div class="mt-3.5 flex flex-wrap items-center justify-between gap-2">
+              <div class="text-xs font-semibold text-slate-700">
+                Salary: <span class="text-slate-900">${job.salary || 'Negotiable'}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" data-copy-fb="${job.id}" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-blue-50 hover:text-blue-700 hover:border-blue-200 transition">
+                  <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+                  <span>FB Post</span>
+                </button>
+                <button type="button" data-open-job="${job.id}" class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-lg bg-brand-700 text-white text-xs font-semibold hover:bg-brand-800 transition">
+                  <span>View Circular</span>
+                  <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+        `);
+
+        // Inject Monetag In-Feed Native Ad Slot after every 4th card
+        if ((idx + 1) % 4 === 0 && state.showAdSlots) {
+          htmlParts.push(`
+            <div class="monetag-slot-wrapper ad-slot-pattern rounded-2xl border border-dashed border-slate-300 bg-white px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5 text-center sm:text-left">
+                <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-bold uppercase tracking-wider shrink-0">Sponsored</span>
+                <div>
+                  <div class="text-xs font-bold text-slate-700">Monetag In-Feed Native Ad Slot</div>
+                  <div class="text-[11px] text-slate-500">Auto-placed every 4 job cards for maximum CTR on Job News BD.</div>
+                </div>
+              </div>
+              <button type="button" data-open-monetag="true" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700 shrink-0 transition">
+                Setup Ad Code
+              </button>
+            </div>
+          `);
+        }
+      });
+
+      container.innerHTML = htmlParts.join('');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function openJobModal(jobId) {
+      const job = state.jobs.find((j) => j.id === jobId);
+      if (!job) return;
+      state.activeJobId = jobId;
+
+      const days = getDaysLeft(job.deadline);
+      const isSaved = state.savedIds.has(job.id);
+
+      document.getElementById('modalBadges').innerHTML = `
+        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold border ${getCategoryStyle(job.category)}">${job.category}</span>
+        <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${days <= 5 && days >= 0 ? 'bg-rose-100 text-rose-700' : 'bg-slate-100 text-slate-600'}">
+          Deadline: ${formatDate(job.deadline)}
+        </span>
+      `;
+      document.getElementById('modalTitle').textContent = job.title;
+      document.getElementById('modalOrg').textContent = job.organization;
+
+      document.getElementById('modalMetaGrid').innerHTML = [
+        { label: 'Vacancies', value: job.vacancies },
+        { label: 'Salary', value: job.salary || 'Negotiable' },
+        { label: 'Qualification', value: job.qualification },
+        { label: 'Location', value: job.location },
+        { label: 'Age Limit', value: job.ageLimit || 'As per circular' },
+        { label: 'Published', value: formatDate(job.postedDate) }
+      ].map((m) => `
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/70">
+          <div class="text-[11px] text-slate-500 font-medium">${m.label}</div>
+          <div class="text-xs font-bold text-slate-900 mt-0.5">${m.value}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('modalSummary').textContent = job.summary || 'See official circular notice for complete details.';
+      document.getElementById('modalApplySteps').textContent = job.applySteps || 'Visit the official portal link below and follow the online application instructions.';
+      document.getElementById('modalFbCaption').textContent = buildFbCaption(job);
+      document.getElementById('modalApplyLink').href = job.applyUrl || '#';
+
+      const saveBtn = document.getElementById('modalSaveBtn');
+      saveBtn.innerHTML = `<i data-lucide="bookmark" class="w-4 h-4 ${isSaved ? 'fill-current text-brand-700' : ''}"></i><span>${isSaved ? 'Saved' : 'Save Circular'}</span>`;
+
+      document.getElementById('jobModal').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeJobModal() {
+      document.getElementById('jobModal').classList.add('hidden');
+      state.activeJobId = null;
+    }
+
+    function openSetupModal(tabName = 'monetag') {
+      document.getElementById('setupModal').classList.remove('hidden');
+      switchSetupTab(tabName);
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeSetupModal() {
+      document.getElementById('setupModal').classList.add('hidden');
+    }
+
+    function switchSetupTab(tabName) {
+      document.querySelectorAll('.setup-tab-btn').forEach((btn) => {
+        const active = btn.dataset.setupTab === tabName;
+        btn.classList.toggle('border-brand-700', active);
+        btn.classList.toggle('text-brand-700', active);
+        btn.classList.toggle('border-transparent', !active);
+        btn.classList.toggle('text-slate-500', !active);
+      });
+      ['monetag', 'json', 'add'].forEach((name) => {
+        document.getElementById(`tabPanel-${name}`).classList.toggle('hidden', name !== tabName);
+      });
+    }
+
+    function toggleSaveJob(jobId) {
+      if (state.savedIds.has(jobId)) {
+        state.savedIds.delete(jobId);
+        showToast('Removed from saved circulars');
+      } else {
+        state.savedIds.add(jobId);
+        showToast('Circular saved!');
+      }
+      persistSavedIds();
+      renderAll();
+      if (state.activeJobId === jobId) openJobModal(jobId);
+    }
+
+    function applyAdSlotVisibility() {
+      document.querySelectorAll('.monetag-slot-wrapper').forEach((el) => {
+        el.classList.toggle('hidden', !state.showAdSlots);
+      });
+      const btn = document.getElementById('toggleAdSlotsBtn');
+      if (btn) btn.textContent = state.showAdSlots ? 'Hide Placeholders' : 'Show Placeholders';
+    }
+
+    function downloadJobsJson() {
+      const blob = new Blob([JSON.stringify(state.jobs, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'jobs.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Downloaded jobs.json');
+    }
+
+    function resetAllFilters() {
+      state.search = '';
+      state.category = 'All';
+      state.urgentOnly = false;
+      state.savedOnly = false;
+      document.getElementById('searchInput').value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      renderAll();
+    }
+
+    function renderAll() {
+      renderStats();
+      renderCategoryPills();
+      renderSidebar();
+      renderJobs();
+      applyAdSlotVisibility();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // Auto-load ./data/jobs.json when deployed on GitHub Pages
+    async function tryLoadGitHubPagesJson() {
+      if (window.location.hostname && window.location.hostname.endsWith('.github.io')) {
+        try {
+          const res = await fetch('./data/jobs.json', { cache: 'no-store' });
+          if (res.ok) {
+            const data = await res.json();
+            if (Array.isArray(data) && data.length > 0) {
+              state.jobs = data;
+              state.dataSource = 'Live GitHub Pages (data/jobs.json)';
+              renderAll();
+            }
+          }
+        } catch (e) {
+          // Keep built-in fallback dataset silently
+        }
+      }
+    }
+
+    // =========================================================================
+    // EVENT LISTENERS
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      loadSavedIds();
+      document.getElementById('todayDateLabel').textContent = TODAY.toLocaleDateString('en-GB', {
+        weekday: 'short', day: '2-digit', month: 'short', year: 'numeric'
+      });
+
+      renderAll();
+      tryLoadGitHubPagesJson();
+
+      // Search input
+      const searchInput = document.getElementById('searchInput');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+      searchInput.addEventListener('input', (e) => {
+        state.search = e.target.value;
+        clearSearchBtn.classList.toggle('hidden', state.search.length === 0);
+        renderAll();
+      });
+      clearSearchBtn.addEventListener('click', () => {
+        state.search = '';
+        searchInput.value = '';
+        clearSearchBtn.classList.add('hidden');
+        renderAll();
+      });
+
+      // Sort
+      document.getElementById('sortSelect').addEventListener('change', (e) => {
+        state.sort = e.target.value;
+        renderAll();
+      });
+
+      // Top brand reset
+      document.getElementById('brandHomeBtn').addEventListener('click', resetAllFilters);
+
+      // Saved filter toggle
+      document.getElementById('savedFilterBtn').addEventListener('click', () => {
+        state.savedOnly = !state.savedOnly;
+        renderAll();
+      });
+
+      // Urgent toggle
+      document.getElementById('urgentOnlyBtn').addEventListener('click', () => {
+        state.urgentOnly = !state.urgentOnly;
+        renderAll();
+      });
+
+      document.getElementById('resetFiltersBtn').addEventListener('click', resetAllFilters);
+      document.getElementById('emptyResetBtn').addEventListener('click', resetAllFilters);
+
+      // Top nav category buttons
+      document.querySelectorAll('.nav-cat-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.savedOnly = false;
+          state.category = btn.dataset.navCat;
+          renderAll();
+        });
+      });
+
+      // Setup modal openers
+      document.getElementById('openSetupBtn').addEventListener('click', () => openSetupModal('monetag'));
+      document.getElementById('openSetupTopBtn').addEventListener('click', () => openSetupModal('monetag'));
+      document.getElementById('sidebarAddJobBtn').addEventListener('click', () => openSetupModal('add'));
+      document.getElementById('closeSetupModalBtn').addEventListener('click', closeSetupModal);
+      document.getElementById('closeJobModalBtn').addEventListener('click', closeJobModal);
+
+      // Dismiss mobile sticky ad bar
+      document.getElementById('closeStickyAdBtn').addEventListener('click', () => {
+        document.getElementById('monetag-slot-sticky').classList.add('hidden');
+      });
+
+      // Setup modal tabs
+      document.querySelectorAll('.setup-tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => switchSetupTab(btn.dataset.setupTab));
+      });
+
+      // Toggle ad slot placeholders
+      document.getElementById('toggleAdSlotsBtn').addEventListener('click', () => {
+        state.showAdSlots = !state.showAdSlots;
+        renderAll();
+        showToast(state.showAdSlots ? 'Ad placeholders shown' : 'Ad placeholders hidden');
+      });
+
+      // Download & Import JSON
+      document.getElementById('downloadJsonBtn').addEventListener('click', downloadJobsJson);
+      document.getElementById('footerDownloadJsonBtn').addEventListener('click', downloadJobsJson);
+
+      document.getElementById('importJsonInput').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            if (!Array.isArray(parsed)) throw new Error('JSON must be an array of job objects');
+            state.jobs = parsed.map((item, idx) => ({
+              id: item.id || `imported-${idx}`,
+              title: item.title || 'Untitled Circular',
+              organization: item.organization || 'Unknown Organization',
+              category: CATEGORIES.includes(item.category) ? item.category : 'Private',
+              vacancies: Number(item.vacancies) || 1,
+              salary: item.salary || 'Negotiable',
+              qualification: item.qualification || 'See circular',
+              location: item.location || 'Bangladesh',
+              postedDate: item.postedDate || '2026-12-09',
+              deadline: item.deadline || '2026-12-30',
+              ageLimit: item.ageLimit || 'As per circular',
+              applyUrl: item.applyUrl || 'https://teletalk.com.bd',
+              summary: item.summary || '',
+              applySteps: item.applySteps || ''
+            }));
+            state.dataSource = `Imported: ${file.name} (${state.jobs.length} jobs)`;
+            closeSetupModal();
+            resetAllFilters();
+            showToast(`Loaded ${state.jobs.length} jobs from ${file.name}`);
+          } catch (err) {
+            showToast('Invalid JSON format. Expecting an array of jobs.');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      // Add Job Form
+      document.getElementById('addJobForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const newJob = {
+          id: 'custom-' + Date.now(),
+          title: fd.get('title').toString().trim(),
+          organization: fd.get('organization').toString().trim(),
+          category: fd.get('category').toString(),
+          vacancies: Number(fd.get('vacancies')) || 1,
+          salary: fd.get('salary').toString().trim() || 'Negotiable',
+          qualification: fd.get('qualification').toString().trim(),
+          location: fd.get('location').toString().trim() || 'Dhaka, Bangladesh',
+          postedDate: '2026-12-09',
+          deadline: fd.get('deadline').toString(),
+          ageLimit: 'As per circular',
+          applyUrl: fd.get('applyUrl').toString().trim() || 'https://teletalk.com.bd',
+          summary: fd.get('summary').toString().trim() || 'New job circular added via Job News BD.',
+          applySteps: 'Visit the official apply link before the deadline.'
+        };
+        state.jobs.unshift(newJob);
+        e.target.reset();
+        closeSetupModal();
+        resetAllFilters();
+        showToast('New circular published to feed!');
+      });
+
+      // Modal save & copy FB caption
+      document.getElementById('modalSaveBtn').addEventListener('click', () => {
+        if (state.activeJobId) toggleSaveJob(state.activeJobId);
+      });
+
+      document.getElementById('copyFbCaptionBtn').addEventListener('click', () => {
+        const caption = document.getElementById('modalFbCaption').textContent;
+        copyText(caption, 'Facebook post caption copied!');
+      });
+
+      // Global delegated click handlers (dynamic cards, pills, ad buttons, copy snippets)
+      document.body.addEventListener('click', (e) => {
+        const catBtn = e.target.closest('.cat-pill');
+        if (catBtn && catBtn.dataset.cat) {
+          state.savedOnly = false;
+          state.category = catBtn.dataset.cat;
+          renderAll();
+          return;
+        }
+
+        const openJobBtn = e.target.closest('[data-open-job]');
+        if (openJobBtn) {
+          openJobModal(openJobBtn.dataset.openJob);
+          return;
+        }
+
+        const saveBtn = e.target.closest('[data-toggle-save]');
+        if (saveBtn) {
+          toggleSaveJob(saveBtn.dataset.toggleSave);
+          return;
+        }
+
+        const copyFbBtn = e.target.closest('[data-copy-fb]');
+        if (copyFbBtn) {
+          const job = state.jobs.find((j) => j.id === copyFbBtn.dataset.copyFb);
+          if (job) copyText(buildFbCaption(job), 'Facebook post caption copied!');
+          return;
+        }
+
+        const monetagBtn = e.target.closest('[data-open-monetag]');
+        if (monetagBtn) {
+          openSetupModal('monetag');
+          return;
+        }
+
+        const copySnippetBtn = e.target.closest('[data-copy-target]');
+        if (copySnippetBtn) {
+          const targetEl = document.getElementById(copySnippetBtn.dataset.copyTarget);
+          if (targetEl) copyText(targetEl.textContent, 'Monetag code copied!');
+        }
+      });
+
+      // Close modals on backdrop click or Escape
+      document.getElementById('jobModal').addEventListener('click', (e) => {
+        if (e.target.id === 'jobModal') closeJobModal();
+      });
+      document.getElementById('setupModal').addEventListener('click', (e) => {
+        if (e.target.id === 'setupModal') closeSetupModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeJobModal();
+          closeSetupModal();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
