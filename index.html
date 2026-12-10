@@ -645,8 +645,27 @@
     const TODAY = new Date();
     TODAY.setHours(0, 0, 0, 0);
 
+    function isWithinTwoMonths(job) {
+      const MAX_EXPIRED_DAYS = 60; // Auto-remove after 2 months
+      if (job.deadline) {
+        const target = new Date(job.deadline + 'T00:00:00');
+        if (!isNaN(target.getTime())) {
+          const daysDiff = Math.ceil((target - TODAY) / (1000 * 60 * 60 * 24));
+          return daysDiff >= -MAX_EXPIRED_DAYS;
+        }
+      }
+      if (job.postedAt) {
+        const posted = new Date(job.postedAt + 'T00:00:00');
+        if (!isNaN(posted.getTime())) {
+          const ageDays = Math.ceil((TODAY - posted) / (1000 * 60 * 60 * 24));
+          return ageDays <= MAX_EXPIRED_DAYS;
+        }
+      }
+      return true;
+    }
+
     const state = {
-      jobs: [...DEFAULT_JOBS],
+      jobs: DEFAULT_JOBS.filter(isWithinTwoMonths),
       search: '',
       category: 'All',
       sort: 'latest',
@@ -1111,7 +1130,7 @@
           if (res.ok) {
             const data = await res.json();
             if (Array.isArray(data) && data.length > 0) {
-              state.jobs = data;
+              state.jobs = data.filter(isWithinTwoMonths);
               renderAll();
             }
           }
