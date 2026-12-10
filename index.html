@@ -1137,7 +1137,27 @@
       document.getElementById('modalSummary').textContent = job.summary || 'See official circular notice for complete details.';
       document.getElementById('modalApplySteps').textContent = job.applySteps || 'Visit the official portal link below and follow the online application instructions.';
       document.getElementById('modalFbCaption').textContent = buildFbCaption(job);
-      document.getElementById('modalApplyLink').href = job.applyUrl || 'https://jobnewsbd.github.io';
+      const applyLinkEl = document.getElementById('modalApplyLink');
+      const rawUrl = String(job.applyUrl || '').trim();
+      const rawWa = String(job.whatsapp || '').trim();
+      const isWaUrl = /^https?:\/\/(wa\.me|api\.whatsapp\.com)\//i.test(rawUrl);
+      const hasWebsite = Boolean(rawUrl && !isWaUrl);
+
+      if (!hasWebsite && (rawWa || isWaUrl)) {
+        let waHref = rawUrl;
+        if (!isWaUrl && rawWa) {
+          let digits = rawWa.replace(/\D/g, '');
+          if (digits.startsWith('01')) digits = '88' + digits;
+          waHref = `https://wa.me/${digits}?text=${encodeURIComponent('Assalamu Alaikum, I am interested in: ' + (job.title || 'this job circular'))}`;
+        }
+        applyLinkEl.href = waHref;
+        applyLinkEl.className = 'inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700 transition shadow-sm';
+        applyLinkEl.innerHTML = '<i data-lucide="message-circle" class="w-4 h-4"></i><span>Contact on WhatsApp</span>';
+      } else {
+        applyLinkEl.href = rawUrl || 'https://jobnewsbd.github.io';
+        applyLinkEl.className = 'inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-brand-700 text-white text-sm font-semibold hover:bg-brand-800 transition shadow-sm';
+        applyLinkEl.innerHTML = '<span>Official Portal / Apply</span><i data-lucide="external-link" class="w-4 h-4"></i>';
+      }
 
       const saveBtn = document.getElementById('modalSaveBtn');
       saveBtn.innerHTML = `<i data-lucide="bookmark" class="w-4 h-4 ${isSaved ? 'fill-current text-brand-700' : ''}"></i><span>${isSaved ? 'Saved' : 'Save Circular'}</span>`;

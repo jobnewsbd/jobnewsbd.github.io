@@ -210,8 +210,17 @@
             </div>
 
             <div>
-              <label for="jobApplyUrl" class="block text-xs font-bold text-slate-700 mb-1">Official Apply / Notice Link *</label>
-              <input id="jobApplyUrl" type="url" required placeholder="https://..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-700" />
+              <label for="jobContactType" class="block text-xs font-bold text-slate-700 mb-1">Apply Method (Choose One) *</label>
+              <select id="jobContactType" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-700 mb-2">
+                <option value="website">Website Link (Official Portal)</option>
+                <option value="whatsapp">WhatsApp Number (No Website)</option>
+              </select>
+              <div id="websiteInputWrap">
+                <input id="jobApplyUrl" type="url" required placeholder="https://..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-700" />
+              </div>
+              <div id="whatsappInputWrap" class="hidden">
+                <input id="jobWhatsapp" type="tel" placeholder="e.g. 017XXXXXXXX" class="w-full px-3 py-2 rounded-xl border border-emerald-400 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+              </div>
             </div>
 
             <div>
@@ -574,6 +583,14 @@
       setDefaultDeadline();
       if (window.lucide) lucide.createIcons();
 
+      document.getElementById('jobContactType').addEventListener('change', (e) => {
+        const isWa = e.target.value === 'whatsapp';
+        document.getElementById('websiteInputWrap').classList.toggle('hidden', isWa);
+        document.getElementById('whatsappInputWrap').classList.toggle('hidden', !isWa);
+        document.getElementById('jobApplyUrl').required = !isWa;
+        document.getElementById('jobWhatsapp').required = isWa;
+      });
+
       try {
         const savedRepo = localStorage.getItem(STORAGE_REPO_KEY);
         const savedToken = localStorage.getItem(STORAGE_TOKEN_KEY);
@@ -663,6 +680,20 @@
         const vacVal = /^\d+$/.test(vacRaw) ? Number(vacRaw) : (vacRaw || 'See Circular');
         const title = document.getElementById('jobTitle').value.trim();
         const summary = document.getElementById('jobSummary').value.trim() || title;
+        const contactType = document.getElementById('jobContactType').value;
+
+        let applyUrl = '';
+        let whatsappNum = '';
+        let applySteps = 'Click Official Portal / Apply to view the complete circular and apply online.';
+        if (contactType === 'whatsapp') {
+          let digits = document.getElementById('jobWhatsapp').value.replace(/\D/g, '');
+          if (digits.startsWith('01')) digits = '88' + digits;
+          whatsappNum = digits;
+          applyUrl = `https://wa.me/${digits}`;
+          applySteps = 'Click Contact on WhatsApp below to message the employer directly.';
+        } else {
+          applyUrl = document.getElementById('jobApplyUrl').value.trim();
+        }
 
         const newJob = {
           id: `manual-${Date.now()}`,
@@ -677,8 +708,9 @@
           postedAt: new Date().toISOString().slice(0, 10),
           deadline: document.getElementById('jobDeadline').value,
           summary,
-          applySteps: 'Click Official Portal / Apply to view the complete circular and apply online.',
-          applyUrl: document.getElementById('jobApplyUrl').value.trim(),
+          applySteps,
+          applyUrl,
+          ...(whatsappNum ? { whatsapp: whatsappNum } : {}),
           source: 'Admin Manual'
         };
 
