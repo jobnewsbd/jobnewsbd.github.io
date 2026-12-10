@@ -11,6 +11,7 @@ import requests
 from bs4 import BeautifulSoup
 
 DATA_FILE = "data/jobs.json"
+DELETED_FILE = "data/deleted_ids.json"
 FEED_FILE = "feed.xml"
 SITE_URL = "https://jobnewsbd.github.io"
 HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; JobNewsBDBot/1.0)"}
@@ -65,24 +66,35 @@ def default_deadline(days=18):
 
 
 def format_fb_date(date_str):
+    if not date_str:
+        return "See Circular"
     try:
-        dt = datetime.datetime.strptime(date_str, "%Y-%m-%d")
+        dt = datetime.datetime.strptime(str(date_str), "%Y-%m-%d")
         return dt.strftime("%d %b %Y")
     except Exception:
-        return date_str
+        return str(date_str)
 
 
 def make_fb_caption(job):
-    cat_tag = re.sub(r"[^A-Za-z0-9]", "", job.get("category", "Job"))
+    title = job.get("title") or "New Job Circular"
+    org = job.get("organization") or "Bangladesh Employer"
+    cat = job.get("category") or "Job"
+    cat_tag = re.sub(r"[^A-Za-z0-9]", "", str(cat)) or "BD"
+    vac = job.get("vacancies") or "See Circular"
+    edu = job.get("education") or job.get("qualification") or "See Official Notice"
+    salary = job.get("salary") or "As per Official Circular"
+    location = job.get("location") or "Bangladesh"
+    deadline = format_fb_date(job.get("deadline"))
+
     return (
-        f"📢 NEW JOB CIRCULAR: {job['title']}\n"
-        f"🏢 Organization: {job['organization']}\n"
-        f"📂 Category: {job['category']} Job\n"
-        f"👥 Vacancies: {job['vacancies']}\n"
-        f"🎓 Qualification: {job['education']}\n"
-        f"💰 Salary: {job['salary']}\n"
-        f"📍 Location: {job['location']}\n"
-        f"⏰ Deadline: {format_fb_date(job['deadline'])}\n\n"
+        f"📢 NEW JOB CIRCULAR: {title}\n"
+        f"🏢 Organization: {org}\n"
+        f"📂 Category: {cat} Job\n"
+        f"👥 Vacancies: {vac}\n"
+        f"🎓 Qualification: {edu}\n"
+        f"💰 Salary: {salary}\n"
+        f"📍 Location: {location}\n"
+        f"⏰ Deadline: {deadline}\n\n"
         f"🔗 Full Details & Apply:\n{SITE_URL}\n\n"
         f"#JobNewsBD #BDJobs #{cat_tag}Job #BangladeshJobs"
     )
@@ -256,11 +268,11 @@ def scrape_bdjobslive():
 
 def is_within_two_months(job):
     cutoff = datetime.datetime.utcnow() - datetime.timedelta(days=60)
-    date_val = job.get("deadline") or job.get("postedAt")
+    date_val = job.get("deadline") or job.get("postedAt") or job.get("postedDate")
     if not date_val:
         return True
     try:
-        dt = datetime.datetime.strptime(date_val, "%Y-%m-%d")
+        dt = datetime.datetime.strptime(str(date_val), "%Y-%m-%d")
         return dt >= cutoff
     except Exception:
         return True
@@ -275,9 +287,9 @@ def write_rss_feed(jobs):
 
     for job in jobs[:30]:
         item = ET.SubElement(channel, "item")
-        ET.SubElement(item, "title").text = job["title"]
+        ET.SubElement(item, "title").text = job.get("title") or "New Job Circular"
         ET.SubElement(item, "link").text = SITE_URL
-        ET.SubElement(item, "guid").text = job["id"]
+        ET.SubElement(item, "guid").text = str(job.get("id") or make_id("job", job.get("title", "")))
         ET.SubElement(item, "description").text = make_fb_caption(job)
 
     xml_str = minidom.parseString(ET.tostring(rss, encoding="utf-8")).toprettyxml(indent="  ")
@@ -295,13 +307,23 @@ def main():
         except Exception:
             existing = []
 
-    # Remove old unrelated Google News items & repair old vacancies=1 items
+    deleted_ids = set()
+    if os.path.exists(DELETED_FILE):
+        try:
+            with open(DELETED_FILE, "r", encoding="utf-8") as f:
+                deleted_ids = set(json.load(f))
+        except Exception:
+            deleted_ids = set()
+
     cleaned_existing = []
     for job in existing:
-        if str(job.get("id", "")).startswith("bd-"):
+        jid = str(job.get("id", ""))
+        if jid.startswith("bd-") or jid in deleted_ids:
             continue
         if not is_within_two_months(job):
             continue
+        if not job.get("education"):
+            job["education"] = job.get("qualification") or "See Official Notice"
         if str(job.get("vacancies", "")).strip() in ("", "1"):
             job["vacancies"] = extract_vacancies(f"{job.get('title', '')} {job.get('summary', '')}")
         cleaned_existing.append(job)
@@ -313,13 +335,13 @@ def main():
     fresh.extend(scrape_shomvob())
     fresh.extend(scrape_bdjobslive())
 
-    by_id = {j["id"]: j for j in cleaned_existing}
+    by_id = {j["id"]: j for j in cleaned_existing if j.get("id")}
     for j in reversed(fresh):
-        if j["id"] not in by_id:
+        if j["id"] not in by_id and j["id"] not in deleted_ids:
             by_id[j["id"]] = j
 
     merged = list(by_id.values())
-    merged.sort(key=lambda x: x.get("postedAt", ""), reverse=True)
+    merged.sort(key=lambda x: str(x.get("postedAt") or x.get("postedDate") or ""), reverse=True)
     merged = [j for j in merged if is_within_two_months(j)][:120]
 
     with open(DATA_FILE, "w", encoding="utf-8") as f:
