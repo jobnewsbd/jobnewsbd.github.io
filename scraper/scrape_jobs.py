@@ -5,7 +5,6 @@ import re
 from datetime import datetime, timedelta, timezone
 from email.utils import format_datetime
 from html import unescape
-from urllib.parse import quote_plus
 from xml.sax.saxutils import escape
 
 import feedparser
@@ -40,40 +39,19 @@ def format_pretty_date(date_str: str) -> str:
         return date_str
 
 
-def is_real_job_circular(title: str) -> bool:
-    t = title.lower()
-    blocked_words = [
-        "mandatory", "protest", "demand", "scam", "leak", "postponed",
-        "high court", "supreme court", "rule", "policy", "opinion",
-        "editorial", "strike", "demonstration", "arrest", "bribe",
-        "দাবি", "বিক্ষোভ", "আন্দোলন", "স্থগিত", "বাতিল", "প্রশ্নফাঁস", "দুর্নীতি"
-    ]
-    if any(b in t for b in blocked_words):
-        return False
-
-    required_words = [
-        "circular", "recruitment", "hiring", "vacancy", "vacancies", "job",
-        "officer", "executive", "engineer", "assistant", "manager", "teacher",
-        "salesman", "sales", "security", "guard", "supervisor", "cashier",
-        "delivery", "rider", "operator", "typist", "intern", "trainee",
-        "নিয়োগ", "নিয়োগ", "বিজ্ঞপ্তি", "সার্কুলার", "পদে", "চাকরি"
-    ]
-    return any(r in t for r in required_words)
-
-
 def detect_category(title: str, org: str = "", default: str = "Private") -> str:
     text = f"{title} {org}".lower()
     if any(k in text for k in ["security", "guard", "ansar", "watchman", "নিরাপত্তা", "গার্ড"]):
         return "Security"
-    if any(k in text for k in ["shwapno", "aarong", "agora", "daraz", "rfl", "salesman", "sales executive", "showroom", "cashier", "outlet", "delivery", "rider", "super shop", "স্বপ্ন", "আড়ং", "বিক্রয়"]):
+    if any(k in text for k in ["shwapno", "aarong", "agora", "daraz", "rfl", "salesman", "sales", "showroom", "cashier", "outlet", "delivery", "rider", "merchant", "telesales", "বিক্রয়", "সেলস"]):
         return "Retail & Sales"
-    if any(k in text for k in ["bank", "bb.org", "sonali", "janata", "agrani", "brac bank", "dutch-bangla", "ব্যাংক"]):
+    if any(k in text for k in ["bank", "bb.org", "sonali", "janata", "agrani", "brac bank", "ব্যাংক"]):
         return "Bank"
     if any(k in text for k in ["ngo", "brac", "asa", "proshika", "unicef", "undp", "save the children", "এনজিও"]):
         return "NGO"
-    if any(k in text for k in ["software", "developer", "programmer", "it ", "tech", "engineer", "cse"]):
+    if any(k in text for k in ["software", "developer", "programmer", "it ", "tech", "engineer", "cse", "react", "laravel"]):
         return "IT & Tech"
-    if any(k in text for k in ["ministry", "govt", "government", "teletalk", "bpsc", "directorate", "dc office", "police", "army", "railway", "সরকারি", "সৈনিক", "মন্ত্রণালয়", "অধিদপ্তর"]):
+    if any(k in text for k in ["ministry", "govt", "government", "teletalk", "bpsc", "directorate", "dc office", "police", "army", "railway", "সরকারি", "সৈনিক", "মন্ত্রণালয়", "অধিদপ্তর", "কাস্টমস"]):
         return "Government"
     return default
 
@@ -108,7 +86,7 @@ def fetch_teletalk_govt_jobs() -> list:
                     "deadline": default_deadline,
                     "ageLimit": "18 - 32 Years",
                     "applyUrl": full_url,
-                    "summary": f"Official government job circular for {text}. Check official Teletalk portal for post details and fees.",
+                    "summary": f"Official government job circular for {text}. Check official Teletalk portal for post details.",
                     "applySteps": "Apply online through the official Teletalk recruitment portal before the closing date."
                 })
                 if len(jobs) >= 12:
@@ -126,7 +104,7 @@ def fetch_teletalkjob_portal_feed() -> list:
         feed = feedparser.parse("https://teletalkjob.com/feed/")
         for entry in feed.entries[:8]:
             title = clean_text(entry.get("title", ""))
-            if not title or not is_real_job_circular(title):
+            if not title:
                 continue
             link = entry.get("link", SITE_URL)
             posted = today
@@ -151,6 +129,84 @@ def fetch_teletalkjob_portal_feed() -> list:
             })
     except Exception as exc:
         print(f"[TeletalkJob Feed] skipped: {exc}")
+    return jobs
+
+
+def fetch_shomvob_jobs() -> list:
+    jobs = []
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    default_deadline = (datetime.now(timezone.utc) + timedelta(days=15)).strftime("%Y-%m-%d")
+    url = "https://app.shomvob.co/all-jobs/"
+    try:
+        res = requests.get(url, headers=HEADERS, timeout=20)
+        res.raise_for_status()
+        soup = BeautifulSoup(res.text, "html.parser")
+        for link in soup.find_all("a", href=True):
+            href = link["href"]
+            text = clean_text(link.get_text())
+            if len(text) < 6 or "job-details" not in href and "single-job" not in href and "job/" not in href:
+                continue
+            full_url = href if href.startswith("http") else f"https://app.shomvob.co{href}"
+            cat = detect_category(text, "Shomvob BD", "Retail & Sales")
+            jobs.append({
+                "id": make_id("shm", full_url),
+                "title": text[:140],
+                "organization": "Bangladesh Private / Retail Employer",
+                "category": cat,
+                "vacancies": 1,
+                "salary": "BDT 15,000 - 30,000 / Negotiable",
+                "qualification": "SSC / HSC / Graduate",
+                "location": "Dhaka & Nationwide",
+                "postedDate": today,
+                "deadline": default_deadline,
+                "ageLimit": "18 - 35 Years",
+                "applyUrl": full_url,
+                "summary": f"Live private & retail job opening in Bangladesh: {text}",
+                "applySteps": "Open the official Shomvob job link to view full requirements and apply."
+            })
+            if len(jobs) >= 12:
+                break
+    except Exception as exc:
+        print(f"[Shomvob] skipped: {exc}")
+    return jobs
+
+
+def fetch_bdjobslive_jobs() -> list:
+    jobs = []
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    default_deadline = (datetime.now(timezone.utc) + timedelta(days=15)).strftime("%Y-%m-%d")
+    url = "https://www.bdjobslive.com/"
+    try:
+        res = requests.get(url, headers=HEADERS, timeout=20)
+        res.raise_for_status()
+        soup = BeautifulSoup(res.text, "html.parser")
+        for link in soup.find_all("a", href=True):
+            href = link["href"]
+            text = clean_text(link.get_text())
+            if len(text) < 6 or "bdjobs-details" not in href:
+                continue
+            full_url = href if href.startswith("http") else f"https://www.bdjobslive.com{href}"
+            cat = detect_category(text, "BDJobs Live", "Private")
+            jobs.append({
+                "id": make_id("bjl", full_url),
+                "title": text[:140],
+                "organization": "Bangladesh Private / Corporate Company",
+                "category": cat,
+                "vacancies": 1,
+                "salary": "As per Company Policy",
+                "qualification": "See Official Circular",
+                "location": "Bangladesh",
+                "postedDate": today,
+                "deadline": default_deadline,
+                "ageLimit": "As per circular",
+                "applyUrl": full_url,
+                "summary": f"Live Bangladesh job circular: {text}",
+                "applySteps": "Click Official Portal / Apply to view full job circular details."
+            })
+            if len(jobs) >= 12:
+                break
+    except Exception as exc:
+        print(f"[BDJobsLive] skipped: {exc}")
     return jobs
 
 
@@ -194,57 +250,6 @@ def fetch_reliefweb_ngo_jobs() -> list:
             })
     except Exception as exc:
         print(f"[ReliefWeb] skipped: {exc}")
-    return jobs
-
-
-def fetch_filtered_circular_rss() -> list:
-    queries = [
-        ("Retail & Sales", '"Shwapno" OR "Aarong" OR "Agora" OR "Daraz" OR "PRAN-RFL" "job circular" Bangladesh'),
-        ("Security", '"Security Guard" "job circular" Bangladesh'),
-        ("Private", '"job circular" "apply" Bangladesh company OR bank'),
-    ]
-    jobs = []
-    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    default_deadline = (datetime.now(timezone.utc) + timedelta(days=14)).strftime("%Y-%m-%d")
-
-    for default_cat, query in queries:
-        rss_url = f"https://news.google.com/rss/search?q={quote_plus(query)}&hl=en-BD&gl=BD&ceid=BD:en"
-        try:
-            feed = feedparser.parse(rss_url)
-            for entry in feed.entries[:6]:
-                raw_title = clean_text(entry.get("title", ""))
-                if not raw_title:
-                    continue
-                parts = raw_title.rsplit(" - ", 1)
-                title = parts[0].strip()
-                if not is_real_job_circular(title):
-                    continue
-                source = parts[1].strip() if len(parts) > 1 else "BD Job Circular"
-                link = entry.get("link", SITE_URL)
-                cat = detect_category(title, source, default_cat)
-
-                posted = today
-                if entry.get("published_parsed"):
-                    posted = datetime(*entry.published_parsed[:3]).strftime("%Y-%m-%d")
-
-                jobs.append({
-                    "id": make_id("bd", link or title),
-                    "title": title[:140],
-                    "organization": source,
-                    "category": cat,
-                    "vacancies": 1,
-                    "salary": "As per Company / Govt Scale",
-                    "qualification": "See Official Circular",
-                    "location": "Bangladesh",
-                    "postedDate": posted,
-                    "deadline": default_deadline,
-                    "ageLimit": "As per circular",
-                    "applyUrl": link,
-                    "summary": clean_text(entry.get("summary", ""))[:260] or f"Latest {cat} job circular from {source}.",
-                    "applySteps": "Click Official Portal / Apply below to read the full circular and apply."
-                })
-        except Exception as exc:
-            print(f"[RSS {default_cat}] skipped: {exc}")
     return jobs
 
 
@@ -307,14 +312,16 @@ def main():
         except Exception:
             existing = []
 
-    existing = [item for item in existing if is_real_job_circular(item.get("title", ""))]
+    # Remove old Google News items (bd-*) so only genuine job portal circulars remain
+    existing = [item for item in existing if not str(item.get("id", "")).startswith("bd-")]
     seen_ids = {item.get("id") for item in existing if item.get("id")}
 
     collected = []
     collected.extend(fetch_teletalk_govt_jobs())
     collected.extend(fetch_teletalkjob_portal_feed())
+    collected.extend(fetch_shomvob_jobs())
+    collected.extend(fetch_bdjobslive_jobs())
     collected.extend(fetch_reliefweb_ngo_jobs())
-    collected.extend(fetch_filtered_circular_rss())
 
     new_jobs = []
     for job in collected:
