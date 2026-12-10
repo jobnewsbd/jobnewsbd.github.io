@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Job News BD — Private Admin Panel</title>
+  <link rel="icon" type="image/png" href="https://jobnewsbd.github.io/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#fef2f2',
+              100: '#fee2e2',
+              600: '#dc2626',
+              700: '#b91c1c',
+              800: '#991b1b',
+              900: '#7f1d1d',
+              950: '#450a0a',
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Top Bar -->
+  <header class="bg-zinc-950 text-white border-b border-amber-500/30 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <img src="https://jobnewsbd.github.io/logo.png" alt="Job News BD" class="w-9 h-9 rounded-lg object-contain bg-white p-0.5 shrink-0" />
+        <div class="min-w-0">
+          <div class="font-extrabold text-sm sm:text-base tracking-tight truncate">
+            Job News <span class="text-amber-400">BD</span> <span class="text-xs font-semibold text-zinc-400 ml-1">Admin</span>
+          </div>
+          <p id="connectionSubtitle" class="text-[11px] text-zinc-400 truncate">Private Owner Dashboard</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="https://jobnewsbd.github.io" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold transition">
+          <i data-lucide="external-link" class="w-3.5 h-3.5 text-amber-300"></i>
+          <span class="hidden sm:inline">View Live Site</span>
+        </a>
+        <button id="logoutBtn" type="button" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-700 hover:bg-brand-800 text-xs font-semibold transition">
+          <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+          <span>Disconnect</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- Login View -->
+    <section id="loginSection" class="max-w-md mx-auto mt-4 sm:mt-10 bg-white rounded-2xl border border-slate-200 shadow-lg overflow-hidden">
+      <div class="bg-gradient-to-r from-zinc-950 via-brand-900 to-brand-800 text-white p-6 border-b border-amber-400/30">
+        <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-400/15 border border-amber-300/30 text-amber-300 text-[11px] font-bold mb-2">
+          <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+          <span>Owner-Only Access</span>
+        </div>
+        <h1 class="text-xl font-extrabold">Admin Panel Login</h1>
+        <p class="text-xs text-zinc-200/85 mt-1">Only your personal GitHub Access Token can add or delete circulars on Job News BD.</p>
+      </div>
+
+      <form id="loginForm" class="p-6 space-y-4">
+        <div>
+          <label for="repoInput" class="block text-xs font-bold text-slate-700 mb-1">GitHub Repository</label>
+          <input id="repoInput" type="text" value="jobnewsbd/jobnewsbd.github.io" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-700" />
+        </div>
+
+        <div>
+          <label for="tokenInput" class="block text-xs font-bold text-slate-700 mb-1">GitHub Personal Access Token (Secret Key)</label>
+          <div class="relative">
+            <input id="tokenInput" type="password" placeholder="github_pat_... or ghp_..." required class="w-full pl-3.5 pr-10 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-700" />
+            <button id="toggleTokenBtn" type="button" class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-700" aria-label="Show or hide token">
+              <i data-lucide="eye" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <label class="flex items-center gap-2 text-xs text-slate-600 cursor-pointer select-none">
+          <input id="rememberTokenChk" type="checkbox" checked class="rounded border-slate-300 text-brand-700 focus:ring-brand-700" />
+          <span>Remember token in this browser only</span>
+        </label>
+
+        <div id="loginErrorBox" class="hidden rounded-xl bg-red-50 border border-red-200 p-3 text-xs text-red-700 font-medium"></div>
+
+        <button id="loginSubmitBtn" type="submit" class="w-full py-2.5 px-4 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
+          <i data-lucide="key-round" class="w-4 h-4"></i>
+          <span>Connect &amp; Open Dashboard</span>
+        </button>
+
+        <button id="demoModeBtn" type="button" class="w-full py-2 px-4 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-600 font-semibold text-xs transition">
+          Preview Dashboard (Demo Mode)
+        </button>
+      </form>
+    </section>
+
+    <!-- Dashboard View -->
+    <section id="dashboardSection" class="hidden space-y-6">
+
+      <!-- Demo Banner -->
+      <div id="demoBanner" class="hidden rounded-xl bg-amber-50 border border-amber-300 px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs text-amber-900">
+        <span class="font-semibold">Demo Mode: Changes here are temporary. Connect your GitHub Token to update the live website.</span>
+        <button id="demoExitBtn" type="button" class="px-3 py-1 rounded-lg bg-amber-400 text-zinc-950 font-bold hover:bg-amber-300 transition">Enter GitHub Token</button>
+      </div>
+
+      <!-- Stats -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <div class="text-[11px] font-semibold text-slate-500">Total Live Circulars</div>
+          <div id="statTotal" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <div class="text-[11px] font-semibold text-slate-500">Added by You (Manual)</div>
+          <div id="statManual" class="text-2xl font-extrabold text-brand-700 mt-1">0</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <div class="text-[11px] font-semibold text-slate-500">Auto-Scraped</div>
+          <div id="statAuto" class="text-2xl font-extrabold text-emerald-700 mt-1">0</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <div class="text-[11px] font-semibold text-slate-500">Blocked / Deleted</div>
+          <div id="statDeleted" class="text-2xl font-extrabold text-amber-600 mt-1">0</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Left: Add New Job Form -->
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="px-5 py-4 bg-zinc-950 text-white flex items-center justify-between">
+            <h2 class="font-bold text-sm flex items-center gap-2">
+              <i data-lucide="plus-circle" class="w-4 h-4 text-amber-400"></i>
+              <span>Add New Job Circular</span>
+            </h2>
+            <span class="text-[11px] text-amber-300 font-semibold">Protected</span>
+          </div>
+
+          <form id="addJobForm" class="p-5 space-y-3.5">
+            <div>
+              <label for="jobTitle" class="block text-xs font-bold text-slate-700 mb-1">Job Title *</label>
+              <input id="jobTitle" type="text" required placeholder="e.g. বাংলাদেশ ব্যাংক অফিসার নিয়োগ ২০২৬" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-700" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="jobOrg" class="block text-xs font-bold text-slate-700 mb-1">Organization *</label>
+                <input id="jobOrg" type="text" required placeholder="e.g. Bangladesh Bank" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-700" />
+              </div>
+              <div>
+                <label for="jobCategory" class="block text-xs font-bold text-slate-700 mb-1">Category *</label>
+                <select id="jobCategory" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-700">
+                  <option value="Government">Government</option>
+                  <option value="Private">Private</option>
+                  <option value="Retail & Sales">Retail &amp; Sales</option>
+                  <option value="Security">Security</option>
+                  <option value="Bank">Bank</option>
+                  <option value="NGO">NGO</option>
+                  <option value="IT & Tech">IT &amp; Tech</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="jobVacancies" class="block text-xs font-bold text-slate-700 mb-1">Vacancies</label>
+                <input id="jobVacancies" type="text" value="See Circular" placeholder="e.g. 50" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-700" />
+              </div>
+              <div>
+                <label for="jobDeadline" class="block text-xs font-bold text-slate-700 mb-1">Deadline *</label>
+                <input id="jobDeadline" type="date" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-700" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="jobEducation" class="block text-xs font-bold text-slate-700 mb-1">Qualification</label>
+                <input id="jobEducation" type="text" value="See Official Notice" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-700" />
+              </div>
+              <div>
+                <label for="jobSalary" class="block text-xs font-bold text-slate-700 mb-1">Salary</label>
+                <input id="jobSalary" type="text" value="As per Official Circular" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-700" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="jobLocation" class="block text-xs font-bold text-slate-700 mb-1">Location</label>
+                <input id="jobLocation" type="text" value="Bangladesh" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-700" />
+              </div>
+              <div>
+                <label for="jobAge" class="block text-xs font-bold text-slate-700 mb-1">Age Limit</label>
+                <input id="jobAge" type="text" value="18 - 32 Years" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-700" />
+              </div>
+            </div>
+
+            <div>
+              <label for="jobApplyUrl" class="block text-xs font-bold text-slate-700 mb-1">Official Apply / Notice Link *</label>
+              <input id="jobApplyUrl" type="url" required placeholder="https://..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-700" />
+            </div>
+
+            <div>
+              <label for="jobSummary" class="block text-xs font-bold text-slate-700 mb-1">Summary / Requirements (Optional)</label>
+              <textarea id="jobSummary" rows="2" placeholder="Short details about the post..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-700"></textarea>
+            </div>
+
+            <label class="flex items-center gap-2 text-xs text-slate-700 cursor-pointer select-none">
+              <input id="updateRssChk" type="checkbox" checked class="rounded border-slate-300 text-brand-700 focus:ring-brand-700" />
+              <span>Also add to RSS Feed (auto-posts to Facebook Page)</span>
+            </label>
+
+            <button id="publishJobBtn" type="submit" class="w-full py-2.5 px-4 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              <span>Publish Job to Website</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Right: Manage & Delete Jobs -->
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="px-5 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <h2 class="font-bold text-slate-900 text-sm flex items-center gap-2">
+              <i data-lucide="list-checks" class="w-4 h-4 text-brand-700"></i>
+              <span>Manage Live Circulars</span>
+            </h2>
+            <div class="flex items-center gap-2">
+              <input id="adminSearchInput" type="search" placeholder="Search title or org..." class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-brand-700 w-44 sm:w-52" />
+              <select id="adminSourceFilter" class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-brand-700">
+                <option value="all">All</option>
+                <option value="manual">Manual Only</option>
+                <option value="auto">Auto Only</option>
+              </select>
+              <button id="refreshJobsBtn" type="button" class="p-1.5 rounded-lg border border-slate-300 text-slate-600 hover:bg-slate-100 transition" title="Reload from GitHub">
+                <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <div id="adminJobsList" class="divide-y divide-slate-100 max-h-[680px] overflow-y-auto">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="deleteModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-full bg-red-100 text-red-700 flex items-center justify-center shrink-0">
+          <i data-lucide="trash-2" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 class="font-bold text-slate-900 text-base">Delete this circular?</h3>
+          <p id="deleteModalTitle" class="text-xs text-slate-600 mt-1 line-clamp-2"></p>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button id="cancelDeleteBtn" type="button" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition">Cancel</button>
+        <button id="confirmDeleteBtn" type="button" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition">Yes, Delete Job</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-zinc-900 text-white text-xs font-semibold shadow-lg"></div>
+
+  <script>
+    const SITE_URL = 'https://jobnewsbd.github.io';
+    const STORAGE_TOKEN_KEY = 'jobnewsbd_admin_pat';
+    const STORAGE_REPO_KEY = 'jobnewsbd_admin_repo';
+
+    const DEMO_JOBS = [
+      {
+        id: 'manual-demo-1',
+        title: 'Demo Manual Job — Store Supervisor (Dhaka)',
+        organization: 'Shwapno Super Shop',
+        category: 'Retail & Sales',
+        location: 'Dhaka',
+        education: 'HSC / Graduate',
+        salary: 'BDT 18,000 - 24,000',
+        vacancies: 15,
+        ageLimit: '18 - 32 Years',
+        postedAt: new Date().toISOString().slice(0, 10),
+        deadline: new Date(Date.now() + 14 * 86400000).toISOString().slice(0, 10),
+        summary: 'Sample manual circular added from Admin Panel.',
+        applySteps: 'Apply via official portal.',
+        applyUrl: 'https://jobnewsbd.github.io',
+        source: 'Admin Manual'
+      },
+      {
+        id: 'tt-demo-2',
+        title: 'Demo Auto Job — LGED Recruitment Circular 2026',
+        organization: 'Bangladesh Govt / Circular Portal',
+        category: 'Government',
+        location: 'Bangladesh',
+        education: 'See Official Notice',
+        salary: 'As per Official Circular',
+        vacancies: 263,
+        ageLimit: '18 - 30 Years',
+        postedAt: new Date().toISOString().slice(0, 10),
+        deadline: new Date(Date.now() + 18 * 86400000).toISOString().slice(0, 10),
+        summary: 'Sample auto-scraped circular.',
+        applySteps: 'Apply via Teletalk.',
+        applyUrl: 'https://alljobs.teletalk.com.bd',
+        source: 'TeletalkJob'
+      }
+    ];
+
+    const state = {
+      repo: 'jobnewsbd/jobnewsbd.github.io',
+      token: '',
+      demoMode: false,
+      jobs: [],
+      jobsSha: null,
+      deletedIds: [],
+      deletedSha: null,
+      feedSha: null,
+      pendingDeleteId: null,
+      search: '',
+      sourceFilter: 'all'
+    };
+
+    function showToast(msg, isError = false) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.className = `fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl text-xs font-semibold shadow-lg ${isError ? 'bg-red-700 text-white' : 'bg-zinc-900 text-white'}`;
+      el.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = '';
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin);
+    }
+
+    function base64ToUtf8(b64) {
+      const bin = atob(b64.replace(/\s/g, ''));
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder().decode(bytes);
+    }
+
+    function escapeXml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&apos;');
+    }
+
+    function formatFbDate(dateStr) {
+      const d = new Date(dateStr + 'T00:00:00');
+      if (isNaN(d.getTime())) return dateStr || 'See Circular';
+      return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+    }
+
+    function buildFbCaption(job) {
+      const catTag = String(job.category || 'Job').replace(/[^A-Za-z0-9]/g, '');
+      return (
+        `📢 NEW JOB CIRCULAR: ${job.title}\n` +
+        `🏢 Organization: ${job.organization}\n` +
+        `📂 Category: ${job.category} Job\n` +
+        `👥 Vacancies: ${job.vacancies}\n` +
+        `🎓 Qualification: ${job.education}\n` +
+        `💰 Salary: ${job.salary}\n` +
+        `📍 Location: ${job.location}\n` +
+        `⏰ Deadline: ${formatFbDate(job.deadline)}\n\n` +
+        `🔗 Full Details & Apply:\n${SITE_URL}\n\n` +
+        `#JobNewsBD #BDJobs #${catTag}Job #BangladeshJobs`
+      );
+    }
+
+    function buildRssXml(jobs) {
+      const itemsXml = jobs.slice(0, 30).map((job) => {
+        const caption = buildFbCaption(job);
+        return (
+          `    <item>\n` +
+          `      <title>${escapeXml(job.title)}</title>\n` +
+          `      <link>${SITE_URL}</link>\n` +
+          `      <guid>${escapeXml(job.id)}</guid>\n` +
+          `      <description>${escapeXml(caption)}</description>\n` +
+          `    </item>`
+        );
+      }).join('\n');
+
+      return (
+        `<?xml version="1.0" encoding="utf-8"?>\n` +
+        `<rss version="2.0">\n` +
+        `  <channel>\n` +
+        `    <title>Job News BD — Latest Bangladesh Job Circulars</title>\n` +
+        `    <link>${SITE_URL}</link>\n` +
+        `    <description>Daily Govt, Private, Super Shop, Security, Bank &amp; NGO Job Circulars in Bangladesh</description>\n` +
+        `${itemsXml}\n` +
+        `  </channel>\n` +
+        `</rss>\n`
+      );
+    }
+
+    async function githubGetFile(path) {
+      const url = `https://api.github.com/repos/${state.repo}/contents/${path}?t=${Date.now()}`;
+      const res = await fetch(url, {
+        headers: {
+          Authorization: `Bearer ${state.token}`,
+          Accept: 'application/vnd.github+json'
+        }
+      });
+      if (res.status === 404) return null;
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err.message || `GitHub error (${res.status})`);
+      }
+      const data = await res.json();
+      return {
+        sha: data.sha,
+        text: base64ToUtf8(data.content || '')
+      };
+    }
+
+    async function githubPutFile(path, textContent, sha, message) {
+      const url = `https://api.github.com/repos/${state.repo}/contents/${path}`;
+      const body = {
+        message,
+        content: utf8ToBase64(textContent)
+      };
+      if (sha) body.sha = sha;
+
+      const res = await fetch(url, {
+        method: 'PUT',
+        headers: {
+          Authorization: `Bearer ${state.token}`,
+          Accept: 'application/vnd.github+json',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(body)
+      });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err.message || `Failed to save ${path} (${res.status})`);
+      }
+      const data = await res.json();
+      return data.content?.sha || null;
+    }
+
+    async function loadFromGitHub() {
+      const jobsFile = await githubGetFile('data/jobs.json');
+      if (jobsFile) {
+        state.jobsSha = jobsFile.sha;
+        state.jobs = JSON.parse(jobsFile.text || '[]');
+      } else {
+        state.jobsSha = null;
+        state.jobs = [];
+      }
+
+      const deletedFile = await githubGetFile('data/deleted_ids.json');
+      if (deletedFile) {
+        state.deletedSha = deletedFile.sha;
+        state.deletedIds = JSON.parse(deletedFile.text || '[]');
+      } else {
+        state.deletedSha = null;
+        state.deletedIds = [];
+      }
+
+      const feedFile = await githubGetFile('feed.xml');
+      state.feedSha = feedFile ? feedFile.sha : null;
+    }
+
+    async function syncToGitHub(commitMsg, alsoUpdateFeed = true) {
+      if (state.demoMode) return;
+      const jobsJson = JSON.stringify(state.jobs, null, 2);
+      state.jobsSha = await githubPutFile('data/jobs.json', jobsJson, state.jobsSha, commitMsg);
+
+      const deletedJson = JSON.stringify(state.deletedIds, null, 2);
+      state.deletedSha = await githubPutFile('data/deleted_ids.json', deletedJson, state.deletedSha, `Update deleted_ids: ${commitMsg}`);
+
+      if (alsoUpdateFeed) {
+        const rssXml = buildRssXml(state.jobs);
+        state.feedSha = await githubPutFile('feed.xml', rssXml, state.feedSha, `Update RSS feed: ${commitMsg}`);
+      }
+    }
+
+    function renderDashboard() {
+      const total = state.jobs.length;
+      const manual = state.jobs.filter((j) => String(j.id).startsWith('manual-')).length;
+      const auto = total - manual;
+
+      document.getElementById('statTotal').textContent = total;
+      document.getElementById('statManual').textContent = manual;
+      document.getElementById('statAuto').textContent = auto;
+      document.getElementById('statDeleted').textContent = state.deletedIds.length;
+
+      const listEl = document.getElementById('adminJobsList');
+      const q = state.search.trim().toLowerCase();
+      const filtered = state.jobs.filter((job) => {
+        const isManual = String(job.id).startsWith('manual-');
+        if (state.sourceFilter === 'manual' && !isManual) return false;
+        if (state.sourceFilter === 'auto' && isManual) return false;
+        if (q) {
+          const hay = `${job.title} ${job.organization} ${job.category}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="p-8 text-center text-xs text-slate-500">No matching circulars found.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map((job) => {
+        const isManual = String(job.id).startsWith('manual-');
+        return `
+          <div class="p-4 hover:bg-slate-50 transition flex items-start justify-between gap-3">
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isManual ? 'bg-brand-100 text-brand-800' : 'bg-emerald-100 text-emerald-800'}">
+                  ${isManual ? 'Manual (You)' : 'Auto'}
+                </span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-700">${job.category}</span>
+                <span class="text-[11px] text-slate-400">Deadline: ${job.deadline || 'N/A'}</span>
+              </div>
+              <h3 class="text-sm font-bold text-slate-900 leading-snug">${job.title}</h3>
+              <p class="text-xs text-slate-500 mt-0.5">${job.organization} • Vacancies: ${job.vacancies}</p>
+            </div>
+            <button type="button" data-delete-id="${job.id}" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 text-xs font-bold transition">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              <span>Delete</span>
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function openDashboardView() {
+      document.getElementById('loginSection').classList.add('hidden');
+      document.getElementById('dashboardSection').classList.remove('hidden');
+      document.getElementById('logoutBtn').classList.remove('hidden');
+      document.getElementById('demoBanner').classList.toggle('hidden', !state.demoMode);
+      document.getElementById('connectionSubtitle').textContent = state.demoMode
+        ? 'Demo Preview (Read-Only)'
+        : `Connected: ${state.repo}`;
+      renderDashboard();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function setDefaultDeadline() {
+      const d = new Date(Date.now() + 15 * 86400000);
+      document.getElementById('jobDeadline').value = d.toISOString().slice(0, 10);
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      setDefaultDeadline();
+      if (window.lucide) lucide.createIcons();
+
+      try {
+        const savedRepo = localStorage.getItem(STORAGE_REPO_KEY);
+        const savedToken = localStorage.getItem(STORAGE_TOKEN_KEY);
+        if (savedRepo) document.getElementById('repoInput').value = savedRepo;
+        if (savedToken) {
+          document.getElementById('tokenInput').value = savedToken;
+          state.repo = savedRepo || 'jobnewsbd/jobnewsbd.github.io';
+          state.token = savedToken;
+          try {
+            await loadFromGitHub();
+            openDashboardView();
+          } catch (e) {
+            // Stay on login if saved token expired
+          }
+        }
+      } catch (e) { /* ignore */ }
+
+      document.getElementById('toggleTokenBtn').addEventListener('click', () => {
+        const inp = document.getElementById('tokenInput');
+        inp.type = inp.type === 'password' ? 'text' : 'password';
+      });
+
+      document.getElementById('loginForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const errBox = document.getElementById('loginErrorBox');
+        errBox.classList.add('hidden');
+
+        state.repo = document.getElementById('repoInput').value.trim();
+        state.token = document.getElementById('tokenInput').value.trim();
+        state.demoMode = false;
+
+        const btn = document.getElementById('loginSubmitBtn');
+        btn.disabled = true;
+        btn.innerHTML = '<span>Connecting...</span>';
+
+        try {
+          await loadFromGitHub();
+          if (document.getElementById('rememberTokenChk').checked) {
+            try {
+              localStorage.setItem(STORAGE_REPO_KEY, state.repo);
+              localStorage.setItem(STORAGE_TOKEN_KEY, state.token);
+            } catch (err) { /* ignore */ }
+          }
+          openDashboardView();
+          showToast('Connected to GitHub successfully!');
+        } catch (err) {
+          errBox.textContent = `Connection failed: ${err.message}. Check your repository name and GitHub Token.`;
+          errBox.classList.remove('hidden');
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = '<i data-lucide="key-round" class="w-4 h-4"></i><span>Connect &amp; Open Dashboard</span>';
+          if (window.lucide) lucide.createIcons();
+        }
+      });
+
+      document.getElementById('demoModeBtn').addEventListener('click', () => {
+        state.demoMode = true;
+        state.jobs = [...DEMO_JOBS];
+        state.deletedIds = [];
+        openDashboardView();
+      });
+
+      document.getElementById('demoExitBtn').addEventListener('click', () => {
+        document.getElementById('dashboardSection').classList.add('hidden');
+        document.getElementById('logoutBtn').classList.add('hidden');
+        document.getElementById('loginSection').classList.remove('hidden');
+      });
+
+      document.getElementById('logoutBtn').addEventListener('click', () => {
+        state.token = '';
+        state.demoMode = false;
+        try { localStorage.removeItem(STORAGE_TOKEN_KEY); } catch (e) { /* ignore */ }
+        document.getElementById('tokenInput').value = '';
+        document.getElementById('dashboardSection').classList.add('hidden');
+        document.getElementById('logoutBtn').classList.add('hidden');
+        document.getElementById('loginSection').classList.remove('hidden');
+        document.getElementById('connectionSubtitle').textContent = 'Private Owner Dashboard';
+      });
+
+      document.getElementById('addJobForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('publishJobBtn');
+        btn.disabled = true;
+        btn.innerHTML = '<span>Publishing...</span>';
+
+        const vacRaw = document.getElementById('jobVacancies').value.trim();
+        const vacVal = /^\d+$/.test(vacRaw) ? Number(vacRaw) : (vacRaw || 'See Circular');
+        const title = document.getElementById('jobTitle').value.trim();
+        const summary = document.getElementById('jobSummary').value.trim() || title;
+
+        const newJob = {
+          id: `manual-${Date.now()}`,
+          title,
+          organization: document.getElementById('jobOrg').value.trim(),
+          category: document.getElementById('jobCategory').value,
+          location: document.getElementById('jobLocation').value.trim() || 'Bangladesh',
+          education: document.getElementById('jobEducation').value.trim() || 'See Official Notice',
+          salary: document.getElementById('jobSalary').value.trim() || 'As per Official Circular',
+          vacancies: vacVal,
+          ageLimit: document.getElementById('jobAge').value.trim() || 'As per Circular',
+          postedAt: new Date().toISOString().slice(0, 10),
+          deadline: document.getElementById('jobDeadline').value,
+          summary,
+          applySteps: 'Click Official Portal / Apply to view the complete circular and apply online.',
+          applyUrl: document.getElementById('jobApplyUrl').value.trim(),
+          source: 'Admin Manual'
+        };
+
+        try {
+          state.jobs.unshift(newJob);
+          const updateFeed = document.getElementById('updateRssChk').checked;
+          await syncToGitHub(`Admin added: ${title.slice(0, 40)}`, updateFeed);
+          renderDashboard();
+          document.getElementById('addJobForm').reset();
+          setDefaultDeadline();
+          document.getElementById('jobVacancies').value = 'See Circular';
+          document.getElementById('jobEducation').value = 'See Official Notice';
+          document.getElementById('jobSalary').value = 'As per Official Circular';
+          document.getElementById('jobLocation').value = 'Bangladesh';
+          document.getElementById('jobAge').value = '18 - 32 Years';
+          document.getElementById('updateRssChk').checked = true;
+          showToast(state.demoMode ? 'Added in Demo Mode!' : 'Published to live website!');
+        } catch (err) {
+          state.jobs.shift();
+          showToast(`Error: ${err.message}`, true);
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = '<i data-lucide="send" class="w-4 h-4"></i><span>Publish Job to Website</span>';
+          if (window.lucide) lucide.createIcons();
+        }
+      });
+
+      document.getElementById('adminSearchInput').addEventListener('input', (e) => {
+        state.search = e.target.value;
+        renderDashboard();
+      });
+
+      document.getElementById('adminSourceFilter').addEventListener('change', (e) => {
+        state.sourceFilter = e.target.value;
+        renderDashboard();
+      });
+
+      document.getElementById('refreshJobsBtn').addEventListener('click', async () => {
+        if (state.demoMode) {
+          showToast('Demo data refreshed');
+          return;
+        }
+        try {
+          await loadFromGitHub();
+          renderDashboard();
+          showToast('Reloaded latest circulars from GitHub');
+        } catch (err) {
+          showToast(`Reload failed: ${err.message}`, true);
+        }
+      });
+
+      document.getElementById('adminJobsList').addEventListener('click', (e) => {
+        const delBtn = e.target.closest('[data-delete-id]');
+        if (!delBtn) return;
+        const jobId = delBtn.dataset.deleteId;
+        const job = state.jobs.find((j) => j.id === jobId);
+        if (!job) return;
+        state.pendingDeleteId = jobId;
+        document.getElementById('deleteModalTitle').textContent = job.title;
+        document.getElementById('deleteModal').classList.remove('hidden');
+      });
+
+      document.getElementById('cancelDeleteBtn').addEventListener('click', () => {
+        state.pendingDeleteId = null;
+        document.getElementById('deleteModal').classList.add('hidden');
+      });
+
+      document.getElementById('confirmDeleteBtn').addEventListener('click', async () => {
+        const jobId = state.pendingDeleteId;
+        if (!jobId) return;
+        const btn = document.getElementById('confirmDeleteBtn');
+        btn.disabled = true;
+        btn.textContent = 'Deleting...';
+
+        const prevJobs = [...state.jobs];
+        const prevDeleted = [...state.deletedIds];
+
+        try {
+          state.jobs = state.jobs.filter((j) => j.id !== jobId);
+          if (!String(jobId).startsWith('manual-') && !state.deletedIds.includes(jobId)) {
+            state.deletedIds.push(jobId);
+          }
+          await syncToGitHub(`Admin deleted: ${jobId}`, true);
+          renderDashboard();
+          document.getElementById('deleteModal').classList.add('hidden');
+          showToast(state.demoMode ? 'Deleted in Demo Mode' : 'Circular deleted from live site!');
+        } catch (err) {
+          state.jobs = prevJobs;
+          state.deletedIds = prevDeleted;
+          showToast(`Delete failed: ${err.message}`, true);
+        } finally {
+          state.pendingDeleteId = null;
+          btn.disabled = false;
+          btn.textContent = 'Yes, Delete Job';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
