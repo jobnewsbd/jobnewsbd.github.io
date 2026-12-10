@@ -18,6 +18,8 @@ HEADERS = {
     "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/126.0 Safari/537.36"
 }
 
+BN_TO_EN = str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789")
+
 
 def clean_text(text: str) -> str:
     if not text:
@@ -37,6 +39,21 @@ def format_pretty_date(date_str: str) -> str:
         return dt.strftime("%d %b %Y")
     except Exception:
         return date_str
+
+
+def extract_vacancies(title: str, summary: str = ""):
+    text = f"{title} {summary}".translate(BN_TO_EN)
+    patterns = [
+        r"(\d{1,5})\s*(?:টি|টা)?\s*(?:স্থায়ী\s*|অস্থায়ী\s*|রাজস্ব\s*)?(?:পদে|পদ|জন|শূন্যপদে|vacancy|vacancies|posts?|openings?)",
+        r"(?:vacancy|vacancies|openings|পদসংখ্যা|মোট\s*পদ)\s*[:\-–]?\s*(\d{1,5})",
+    ]
+    for pat in patterns:
+        match = re.search(pat, text, re.IGNORECASE)
+        if match:
+            num = int(match.group(1))
+            if 1 <= num <= 50000 and num not in (2024, 2025, 2026, 2027):
+                return num
+    return "See Circular"
 
 
 def detect_category(title: str, org: str = "", default: str = "Private") -> str:
@@ -78,7 +95,7 @@ def fetch_teletalk_govt_jobs() -> list:
                     "title": text[:140],
                     "organization": "Bangladesh Government (Teletalk Portal)",
                     "category": cat,
-                    "vacancies": 1,
+                    "vacancies": extract_vacancies(text),
                     "salary": "As per Govt Pay Scale",
                     "qualification": "See Official Notice",
                     "location": "Bangladesh",
@@ -106,6 +123,7 @@ def fetch_teletalkjob_portal_feed() -> list:
             title = clean_text(entry.get("title", ""))
             if not title:
                 continue
+            summary = clean_text(entry.get("summary", ""))[:260]
             link = entry.get("link", SITE_URL)
             posted = today
             if entry.get("published_parsed"):
@@ -116,7 +134,7 @@ def fetch_teletalkjob_portal_feed() -> list:
                 "title": title[:140],
                 "organization": "Bangladesh Govt / Circular Portal",
                 "category": cat,
-                "vacancies": 1,
+                "vacancies": extract_vacancies(title, summary),
                 "salary": "As per Official Circular",
                 "qualification": "See Official Notice",
                 "location": "Bangladesh",
@@ -124,7 +142,7 @@ def fetch_teletalkjob_portal_feed() -> list:
                 "deadline": default_deadline,
                 "ageLimit": "18 - 32 Years",
                 "applyUrl": link,
-                "summary": clean_text(entry.get("summary", ""))[:260] or f"Official circular: {title}",
+                "summary": summary or f"Official circular: {title}",
                 "applySteps": "Click Official Portal / Apply to view the complete circular and apply online."
             })
     except Exception as exc:
@@ -144,7 +162,7 @@ def fetch_shomvob_jobs() -> list:
         for link in soup.find_all("a", href=True):
             href = link["href"]
             text = clean_text(link.get_text())
-            if len(text) < 6 or "job-details" not in href and "single-job" not in href and "job/" not in href:
+            if len(text) < 6 or ("job-details" not in href and "single-job" not in href and "job/" not in href):
                 continue
             full_url = href if href.startswith("http") else f"https://app.shomvob.co{href}"
             cat = detect_category(text, "Shomvob BD", "Retail & Sales")
@@ -153,7 +171,7 @@ def fetch_shomvob_jobs() -> list:
                 "title": text[:140],
                 "organization": "Bangladesh Private / Retail Employer",
                 "category": cat,
-                "vacancies": 1,
+                "vacancies": extract_vacancies(text),
                 "salary": "BDT 15,000 - 30,000 / Negotiable",
                 "qualification": "SSC / HSC / Graduate",
                 "location": "Dhaka & Nationwide",
@@ -192,7 +210,7 @@ def fetch_bdjobslive_jobs() -> list:
                 "title": text[:140],
                 "organization": "Bangladesh Private / Corporate Company",
                 "category": cat,
-                "vacancies": 1,
+                "vacancies": extract_vacancies(text),
                 "salary": "As per Company Policy",
                 "qualification": "See Official Circular",
                 "location": "Bangladesh",
@@ -237,7 +255,7 @@ def fetch_reliefweb_ngo_jobs() -> list:
                 "title": title[:140],
                 "organization": org,
                 "category": detect_category(title, org, "NGO"),
-                "vacancies": 1,
+                "vacancies": extract_vacancies(title),
                 "salary": "As per Organization Policy",
                 "qualification": "Graduate / Relevant Experience",
                 "location": "Bangladesh",
@@ -265,7 +283,7 @@ def write_rss_feed(jobs: list):
             f"📢 NEW JOB CIRCULAR: {job.get('title', '')}\n"
             f"🏢 Organization: {job.get('organization', '')}\n"
             f"📂 Category: {cat} Job\n"
-            f"👥 Vacancies: {job.get('vacancies', 1)}\n"
+            f"👥 Vacancies: {job.get('vacancies', 'See Circular')}\n"
             f"🎓 Qualification: {job.get('qualification', 'See Official Notice')}\n"
             f"💰 Salary: {job.get('salary', 'As per Official Circular')}\n"
             f"📍 Location: {job.get('location', 'Bangladesh')}\n"
@@ -312,8 +330,12 @@ def main():
         except Exception:
             existing = []
 
-    # Remove old Google News items (bd-*) so only genuine job portal circulars remain
     existing = [item for item in existing if not str(item.get("id", "")).startswith("bd-")]
+    # Refresh vacancies for existing entries that previously defaulted to 1
+    for item in existing:
+        if item.get("vacancies") == 1:
+            item["vacancies"] = extract_vacancies(item.get("title", ""), item.get("summary", ""))
+
     seen_ids = {item.get("id") for item in existing if item.get("id")}
 
     collected = []
