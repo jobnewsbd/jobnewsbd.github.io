@@ -63,7 +63,10 @@
 
       <div class="p-5 sm:p-8 space-y-6">
         <div>
-          <span id="articleCat" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-brand-50 text-brand-800 border border-brand-200 mb-3"></span>
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <span id="articleCat" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-brand-50 text-brand-800 border border-brand-200"></span>
+            <span id="articleMeta" class="text-xs text-slate-500 font-medium">6 min read • Job News BD Editorial</span>
+          </div>
           <h1 id="articleTitle" class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-snug"></h1>
         </div>
 
@@ -124,33 +127,34 @@
           <script data-cfasync="false" src="https://bauval.org/22/4205d4fc38eeea19028e90cc17206272"></script>
         </div>
 
-        <!-- 20-Second Countdown & Random Code Box -->
+        <!-- 20-Second Countdown & Verifiable 24h Per-Page Code Box -->
         <div class="mt-6 rounded-2xl bg-gradient-to-br from-zinc-950 via-brand-900 to-brand-800 text-white p-6 border border-amber-400/40 text-center space-y-4">
           <div id="countdownBox">
-            <div class="text-xs font-bold uppercase tracking-wider text-amber-300 mb-1">Verification Code</div>
-            <p class="text-sm text-zinc-200">Please wait <span id="countdownSec" class="text-lg font-extrabold text-amber-300">20</span> seconds to unlock your code...</p>
+            <div class="text-xs font-bold uppercase tracking-wider text-amber-300 mb-1">Page Verification Code</div>
+            <p class="text-sm text-zinc-200">Please wait <span id="countdownSec" class="text-lg font-extrabold text-amber-300">20</span> seconds to unlock your unique page code...</p>
             <div class="w-full max-w-md mx-auto h-2.5 bg-white/15 rounded-full overflow-hidden mt-3">
               <div id="countdownBar" class="h-full bg-amber-400 transition-all duration-1000" style="width: 0%"></div>
             </div>
           </div>
 
           <div id="getCodeWrap" class="hidden space-y-3">
-            <p class="text-xs text-amber-200 font-semibold">Time is up! Click the button below to generate your code:</p>
+            <p class="text-xs text-amber-200 font-semibold">Countdown complete! Click below to reveal your 24-hour code for this article:</p>
             <button id="getCodeBtn" type="button" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-zinc-950 font-extrabold text-sm shadow-md transition">
               <i data-lucide="key-round" class="w-4 h-4"></i>
               <span>Get Code</span>
             </button>
           </div>
 
-          <div id="codeResultWrap" class="hidden space-y-3">
-            <div class="text-xs font-bold uppercase tracking-wider text-amber-300">Your Generated Code</div>
+          <div id="codeResultWrap" class="hidden space-y-2">
+            <div class="text-xs font-bold uppercase tracking-wider text-amber-300">Your Verified Page Code (Valid 24 Hours)</div>
             <div class="inline-flex items-center gap-3 bg-white/10 border border-amber-400/40 rounded-xl px-5 py-3">
-              <span id="generatedCodeText" class="text-2xl sm:text-3xl font-extrabold tracking-widest text-amber-300 font-mono">000000</span>
+              <span id="generatedCodeText" class="text-xl sm:text-2xl font-extrabold tracking-wider text-amber-300 font-mono">P01-000000</span>
               <button id="copyCodeBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-zinc-950 text-xs font-extrabold transition">
                 <i data-lucide="copy" class="w-4 h-4"></i>
                 <span>Copy</span>
               </button>
             </div>
+            <p id="codeLockNote" class="text-[11px] text-zinc-300/85">One code per device every 24 hours for this page. Reloading will show the same code.</p>
           </div>
         </div>
       </div>
@@ -197,11 +201,11 @@
         title: 'How to Start Government Job Preparation in 2026 (Complete Roadmap)',
         img: makeCoverSvg('#450a0a', '#991b1b', 'JOB GUIDE', 'Govt Job Preparation 2026'),
         paras: [
-          'Government jobs remain one of the most sought-after career paths because of long-term job security, structured pay scales, and retirement benefits. However, starting preparation without a clear syllabus or study routine often leads to burnout. Setting a realistic target from day one helps you stay focused and consistent.',
-          'The foundation of almost every government recruitment exam consists of Bangla, English, Mathematics, and General Knowledge. Reviewing secondary-level board textbooks first builds strong fundamentals. Spending at least two hours daily on math problem-solving and one hour on English grammar significantly boosts exam accuracy.',
-          'Solving previous five to ten years of question papers is one of the smartest ways to understand exam trends. It shows you which chapters carry the most weight and how tricky questions are framed. Keeping a small notebook for your repeated mistakes makes final revision fast and effective.',
-          'To stay ahead in General Knowledge and Current Affairs, make a habit of reading a reliable national newspaper every morning. Tracking national budgets, international summits, and constitutional articles will prepare you for both preliminary and written stages.',
-          'Finally, take weekly timed mock tests to improve speed and time management under pressure. With five to six hours of disciplined daily study, cracking competitive government recruitment exams becomes an achievable goal.'
+          'Government jobs remain one of the most sought-after career paths in Bangladesh because they offer long-term job security, structured national pay scales, pension benefits, and social prestige. However, thousands of graduates start their preparation every year without a structured syllabus or realistic timeline, which often leads to confusion and burnout within a few months. Before buying stacks of guidebooks, take a week to study the official syllabus of your target cadre or ministry exam, understand the exact mark distribution, and build a sustainable daily timetable that you can follow consistently for at least six months.',
+          'The core foundation of almost every government recruitment exam consists of four pillars: Bangla Language and Literature, English Grammar and Comprehension, Applied Mathematics, and General Knowledge. Instead of jumping directly into advanced shortcut guides, start by reviewing Class 6 to Class 10 board textbooks for Bangla grammar, arithmetic, algebra, and Bangladesh history. Spending two focused hours every morning on mathematics problem-solving and one hour on English vocabulary and sentence correction will steadily eliminate silly mistakes and give you a decisive edge over competitors.',
+          'Once your basics are solid, solving the previous five to ten years of question papers from BCS, Primary Assistant Teacher, Ministry, and Directorate exams is one of the smartest strategies you can adopt. Past papers reveal exactly which chapters carry the highest weight, how examiners frame tricky multiple-choice distractors, and which topics repeat every year. Keep a dedicated error notebook where you write down every question you missed along with the correct rule, and review that notebook every Friday so you never repeat the same mistake twice.',
+          'For General Knowledge and Current Affairs, consistency beats last-minute cramming. Make a daily habit of reading one reputable national newspaper for twenty minutes, noting down major national infrastructure milestones, economic indicators, international summits, and constitutional amendments. Pair this with a monthly current affairs digest and map-based geography practice. Understanding the context behind historical events and current policies will help you excel not only in preliminary MCQs but also in written analytical essays and the final viva board.',
+          'In the final stage of your preparation, simulate real exam conditions by taking weekly timed mock tests using an OMR sheet. Practice skipping overly time-consuming math puzzles on the first pass so you can secure all easy marks first, then return to harder questions if time permits. Managing exam stress, sleeping seven hours a night, and staying disciplined with five to six hours of focused daily study will turn government job preparation from an overwhelming challenge into a clear, achievable milestone.'
         ]
       },
       2: {
@@ -209,11 +213,11 @@
         title: '5 Trusted Ways to Earn Money Online Legitimately in Bangladesh',
         img: makeCoverSvg('#09090b', '#b91c1c', 'ONLINE INCOME', 'Trusted Online Income'),
         paras: [
-          'Working remotely and earning money online has become a real career option for thousands of young people. Unfortunately, many beginners fall for fake earning apps or get-rich-quick schemes that waste their time. Focusing on genuine, skill-based income streams is the safest way to build lasting success.',
-          'Freelancing on global marketplaces like Upwork and Fiverr remains the most reliable option. High-demand services such as graphic design, web development, digital marketing, and video editing allow skilled professionals to earn steady income from international clients.',
-          'Content writing and blogging offer another strong pathway for people who enjoy researching and writing. You can write articles for agencies on a freelance basis or launch your own niche informational website monetized through reputable ad networks.',
-          'Online tutoring and educational video creation have also grown rapidly. Teaching school subjects, English speaking, or software skills through YouTube and live online classes helps students while generating consistent monthly revenue.',
-          'Remember that sustainable online income requires patience. Dedicate three to six months to mastering one marketable skill, build a clean portfolio of sample work, and start pitching clients professionally.'
+          'Earning money online has evolved from a side curiosity into a reliable, full-time career option for thousands of professionals and students across Bangladesh. Unfortunately, beginners are frequently targeted by fake micro-task apps, pyramid schemes, and paid-to-click scams that promise instant riches without real work. To build a sustainable digital income, you must ignore shortcuts and focus exclusively on skill-based services and legitimate platforms where clients or advertisers pay for measurable value.',
+          'The most proven pathway is freelancing on global marketplaces such as Upwork, Fiverr, and Freelancer, as well as direct outreach on LinkedIn. High-demand services including graphic design, UI/UX design, full-stack web development, WordPress customization, digital marketing, and short-form video editing allow skilled Bangladeshis to earn in US dollars. Starting with a narrow niche—for example, specializing in Shopify store speed optimization or YouTube thumbnail design—makes it much easier to win your first five-star client reviews.',
+          'Content writing, SEO copywriting, and niche blogging represent a second powerful income stream. Businesses worldwide constantly need well-researched blog posts, product descriptions, and email newsletters. If you have strong English or Bangla writing skills, you can work as a freelance writer for agencies or launch your own informational blog or job portal monetized through display ad networks, affiliate partnerships, and sponsored placements once you build steady organic traffic.',
+          'Online education and digital product creation have also expanded rapidly. If you are strong in mathematics, IELTS preparation, spoken English, programming, or Microsoft Excel, you can teach live cohorts via Zoom, upload structured lessons to YouTube, or sell downloadable study guides and templates. Similarly, skilled virtual assistants and customer support specialists are regularly hired by international startups to manage calendars, email inboxes, CRM databases, and e-commerce orders remotely.',
+          'Whichever path you choose, treat online income like a real business rather than a hobby. Dedicate three to six months to mastering one marketable skill using free documentation and structured courses, build three to five realistic portfolio samples, and set up a Payoneer or bank-linked payment account for smooth withdrawals. Patience, honest communication, and reliable delivery will gradually transform your digital skills into steady monthly earnings.'
         ]
       },
       3: {
@@ -221,11 +225,11 @@
         title: 'How to Write a Professional ATS-Friendly CV That Gets Interviews',
         img: makeCoverSvg('#1e1b4b', '#7f1d1d', 'CV &amp; RESUME', 'Professional CV Writing'),
         paras: [
-          'Your CV is your first impression before you ever meet a hiring manager. On average, recruiters spend only six to ten seconds scanning a resume during the initial screening round. Keeping your CV clean, structured, and easy to read dramatically increases your chances of getting shortlisted.',
-          'At the very top, include your full name, active phone number, professional email address, and current city. Avoid adding unnecessary personal details or long paragraphs at the top of the first page.',
-          'Write a concise two-to-three-line Career Summary explaining the role you are targeting and your core strengths. Follow this with your work experience and educational background listed in reverse chronological order, starting with the most recent.',
-          'Many modern companies use Applicant Tracking Systems (ATS) to filter resumes automatically. Including relevant keywords from the job circular, along with clear bullet points for your computer skills and achievements, helps your CV pass automated screening.',
-          'Always export and send your final CV as a PDF file so the layout stays intact across every device. Naming the file clearly, such as YourName_CV.pdf, adds an extra touch of professionalism.'
+          'Your CV is your professional ambassador long before you ever step into an interview room. Studies of corporate hiring teams show that recruiters spend an average of only six to ten seconds scanning a resume during the initial shortlisting round. If your document is cluttered with dense paragraphs, decorative borders, or irrelevant personal details, hiring managers will move on to the next candidate regardless of how qualified you actually are. Clarity, hierarchy, and relevance are the three golden rules of modern resume writing.',
+          'Start with a clean, single-column header containing only essential contact details: your full name in bold, active mobile number, a professional email address (such as firstname.lastname@gmail.com), your current city, and an optional LinkedIn or portfolio link. Avoid wasting valuable space on dates of birth, religion, parents’ names, or full home addresses unless an organization specifically requests them for government or security verification.',
+          'Directly beneath your header, write a sharp two-to-three-line Career Summary tailored to the target job. Mention your core domain, years of experience or academic focus, and the top two skills you bring to the employer. Follow this with Work Experience and Education listed in reverse chronological order, starting with your most recent role or degree. Under each role, use bullet points beginning with strong action verbs and include measurable results—such as "Managed daily inventory for 450+ SKUs" or "Improved report turnaround time by 30%."',
+          'Today, most mid-size and large corporations rely on Applicant Tracking Systems (ATS) to filter hundreds of applications automatically before a human ever reads them. To pass ATS screening, mirror the exact keywords found in the job circular inside your Skills and Experience sections—for instance, mentioning Microsoft Excel, Tally ERP, SEO, or Customer Relationship Management clearly in plain text. Avoid placing critical text inside images, multi-column tables, or complex graphics that automated parsers often fail to read.',
+          'Before sending your application, proofread every line twice for spelling, grammar, and consistent date formatting. Keep your resume to one page if you are a fresh graduate, or a maximum of two pages if you have several years of experience. Always export the final file as a PDF named clearly as YourName_CV.pdf so the formatting remains pixel-perfect across Windows, Mac, and mobile screens.'
         ]
       },
       4: {
@@ -233,11 +237,11 @@
         title: 'Understanding the Modern Education System and Skill-Based Learning',
         img: makeCoverSvg('#18181b', '#991b1b', 'EDUCATION', 'BD Education System'),
         paras: [
-          'The formal education system is structured across primary, secondary, higher secondary, and tertiary university levels. Every year, millions of students progress through these stages, contributing to higher national literacy and academic awareness.',
-          'Despite earning good grades, many graduates struggle to land their first job quickly. A major reason is the gap between theoretical classroom textbooks and the practical tools companies use in daily operations.',
-          'To bridge this gap, skill-based and vocational education has gained huge importance. Learning computer applications, accounting software, data analysis, and business communication gives students a massive advantage in competitive interviews.',
-          'University and college students should actively join campus clubs, workshops, and short internships before graduation. Real-world teamwork, leadership experience, and problem-solving projects make a resume stand out immediately.',
-          'When academic knowledge is paired with practical workplace skills, graduates transition smoothly into both local corporate roles and international remote careers.'
+          'The formal education system in Bangladesh is organized across primary, secondary, higher secondary, and tertiary university levels, serving tens of millions of students across general, madrasah, and technical streams. Over the past two decades, national enrollment rates and literacy levels have improved significantly, giving more young people than ever the opportunity to pursue college and university degrees.',
+          'However, a persistent challenge faced by fresh graduates is the mismatch between traditional classroom theory and the rapidly changing expectations of modern employers. Many students graduate with strong GPAs yet struggle during their first job interviews because they have had little exposure to workplace software, business communication, data handling, or real-world problem solving.',
+          'To close this employability gap, educators and employers increasingly emphasize competency-based and technical learning alongside academic degrees. Mastering practical tools such as Microsoft Office, Google Workspace, basic accounting software, spoken English, or programming languages gives graduates an immediate advantage. Even a short three-month vocational or IT certification can dramatically boost a candidate’s starting salary and hiring speed.',
+          'University and college students should treat their campus years as an active launchpad rather than waiting until final exams to think about careers. Joining debate clubs, volunteering for community organizations, participating in case competitions, and completing part-time internships build teamwork, leadership, and professional confidence that textbooks alone cannot teach.',
+          'Ultimately, the most resilient career foundation combines formal academic credentials with continuous self-learning. When students pair solid subject knowledge with adaptable digital and interpersonal skills, they become competitive not only in local corporate and government sectors but also in the global remote workforce.'
         ]
       },
       5: {
@@ -245,11 +249,11 @@
         title: '10 Proven Interview & Viva Tips to Impress Any Hiring Panel',
         img: makeCoverSvg('#7f1d1d', '#dc2626', 'INTERVIEW', 'Viva &amp; Interview Tips'),
         paras: [
-          'Clearing a written exam only gets you halfway; the final selection depends heavily on your viva or face-to-face interview. Hiring panels use this stage to evaluate your confidence, honesty, communication style, and cultural fit.',
-          'Before attending any interview, research the organization thoroughly. Understand their core products or services, recent achievements, and the exact responsibilities of the position you applied for.',
-          'Dress neatly in clean formal attire and arrive at the venue at least twenty minutes early. Good punctuality and tidy presentation create an immediate positive impression before you say a single word.',
-          'During the conversation, maintain steady eye contact, sit with good posture, and answer questions clearly without rushing. If you do not know an answer, politely admit it instead of guessing incorrect facts.',
-          'When the interviewer asks if you have any questions, ask something thoughtful about team goals or onboarding expectations. This shows genuine interest and professionalism.'
+          'Passing a written recruitment test only brings you to the halfway mark; final selection almost always depends on your performance in the viva voce or face-to-face interview. Hiring panels use this conversation to test far more than memorized facts—they observe your confidence, honesty, emotional composure, communication clarity, and how well you would fit into their daily team culture.',
+          'Preparation begins at least three days before the interview by thoroughly researching the organization. Visit their official website, learn about their flagship products, public services, or recent milestones, and carefully re-read the job description. Prepare a crisp sixty-second answer to "Tell us about yourself" that connects your educational background and strengths directly to the responsibilities of the role.',
+          'First impressions are formed within seconds of walking into the room. Choose clean, conservative formal attire, polish your shoes, carry an extra printed copy of your CV and certificates in a neat folder, and arrive at the venue at least twenty minutes before your scheduled time. Punctuality and tidy grooming signal respect for the panel’s time and reduce your own last-minute anxiety.',
+          'During the interview, greet the board politely, sit upright only after being invited, and maintain natural eye contact with whoever asked the question. Listen carefully before speaking, keep your answers structured and concise, and support claims with brief real examples. If you do not know the answer to a technical or general knowledge question, politely admit it rather than guessing—honesty earns far more respect than bluffs.',
+          'Finally, when the panel asks if you have any questions for them, never say "No, nothing." Ask one thoughtful question about team priorities, performance expectations in the first three months, or training opportunities. Follow up with a polite thank-you before leaving, and review what went well afterward so every interview makes you sharper for the next one.'
         ]
       },
       6: {
@@ -257,11 +261,11 @@
         title: 'Freelancing for Students: How to Earn While Studying',
         img: makeCoverSvg('#27272a', '#991b1b', 'FREELANCING', 'Student Freelancing'),
         paras: [
-          'Many college and university students want to support their personal expenses without hurting their academic grades. With proper time management, freelancing offers flexible hours that fit neatly around class schedules.',
-          'Start by choosing one beginner-friendly skill that has steady demand, such as data entry, Canva social media design, virtual assistance, or basic WordPress website setup.',
-          'Use free tutorials and structured online courses to practice for one to two hours every evening. Consistency matters far more than studying for ten hours on a single weekend.',
-          'Once you feel confident, create five to ten polished sample projects to showcase your abilities. Share your portfolio on professional networks and apply to small starter gigs to build momentum.',
-          'Focus on delivering quality work on time and earning positive client feedback early on. By the time you graduate, you will already have real income experience and a strong portfolio.'
+          'For college and university students, balancing academic coursework with personal expenses can be challenging. Freelancing offers an ideal solution because you can choose flexible working hours from your hostel or home without committing to a rigid nine-to-five office shift. With disciplined time management, students can build valuable industry experience and earn steady pocket money without hurting their semester grades.',
+          'The secret to starting successfully as a student is picking one beginner-friendly skill with consistent market demand rather than trying to learn five things at once. Popular entry points include Canva social media design, data entry and web research, WordPress website setup, basic video editing, and virtual administrative support. These skills require only a reliable internet connection and a modest laptop or smartphone to begin practicing.',
+          'Dedicate sixty to ninety minutes every evening—after completing your university assignments—to structured learning through official documentation and free video tutorials. Daily consistency beats weekend cramming because your brain retains software shortcuts and design principles much faster when practiced regularly. Set small weekly milestones, such as recreating three professional social media banners or building a clean landing page.',
+          'Before creating profiles on freelancing platforms, assemble a small portfolio of five to eight realistic sample projects stored neatly in Google Drive or a free portfolio page. Clients rarely hire someone without seeing proof of work, even at starter rates. Start by pitching small, well-defined tasks where you can over-deliver on communication and turnaround speed.',
+          'In your first few months, prioritize five-star client reviews and long-term relationships over high hourly rates. Always meet deadlines, ask clarifying questions politely before starting, and save a portion of your earnings to upgrade your tools or internet backup. By graduation day, you will already have real-world income, client references, and a huge head start over peers.'
         ]
       },
       7: {
@@ -269,11 +273,11 @@
         title: 'Bank Job Preliminary & Written Exam Strategy for High Scores',
         img: makeCoverSvg('#450a0a', '#b91c1c', 'BANK JOB', 'Bank Exam Strategy'),
         paras: [
-          'Careers in public and private banks attract thousands of graduates every year due to competitive salaries and growth opportunities. However, bank recruitment exams test analytical speed more intensely than standard exams.',
-          'Strong English reading comprehension, vocabulary, and grammar skills are essential for both preliminary MCQs and written translation sections. Reading English newspaper editorials daily builds speed and confidence naturally.',
-          'In the mathematics section, focus on percentages, profit and loss, interest, time-work problems, and basic geometry. Practicing shortcut calculation techniques helps you save precious minutes.',
-          'Reviewing past Bankers Selection Committee (BSC) and private bank question papers gives you a realistic benchmark of difficulty levels and recurring question formats.',
-          'Do not overlook the computer and information technology section, as basic IT questions are quick and easy points that can push your score comfortably above the cutoff mark.'
+          'Careers in public and private commercial banks remain top choices for graduates because of attractive compensation packages, structured promotion tracks, and nationwide job stability. However, bank recruitment exams—especially those conducted by the Bankers Selection Committee (BSC) and leading private banks—are noticeably more analytical and time-pressured than general government exams, requiring a specialized preparation strategy.',
+          'English and Mathematics carry decisive weight in both preliminary MCQs and written rounds. To excel in English, practice reading international business and newspaper editorials every morning, focusing on inference, vocabulary in context, and error spotting. Strong reading speed also pays huge dividends in the written exam’s Focus Writing and Bangla-to-English or English-to-Bangla translation sections.',
+          'In Quantitative Aptitude, accuracy combined with speed is everything. Master core topics including percentages, profit and loss, simple and compound interest, ratios, time and work, and basic geometry. Practice mental calculation shortcuts—such as fraction-to-percentage equivalents and square tables—so you can solve standard math problems in under forty-five seconds during the preliminary test.',
+          'Solving past five years of combined bank exam papers under strict timer conditions is essential. Pay close attention to negative marking rules in MCQ tests; guessing blindly often pulls strong candidates below the cutoff mark. After each practice test, analyze whether you lost marks due to conceptual gaps or poor time allocation.',
+          'Finally, do not neglect Computer and Information Technology, Basic Accounting, and Banking General Knowledge. These sections contain straightforward, high-scoring questions that take only seconds to answer in the exam hall—and securing those quick points often makes the difference between missing the merit list and earning an interview call.'
         ]
       },
       8: {
@@ -281,11 +285,11 @@
         title: 'How to Write a Job Application Email and Cover Letter Properly',
         img: makeCoverSvg('#09090b', '#7f1d1d', 'COVER LETTER', 'Email &amp; Cover Letter'),
         paras: [
-          'Sending a resume with an empty email body is a common mistake that makes applicants look unprepared. A short, polite cover letter inside the email immediately signals professionalism to recruiters.',
-          'Always write a clear email subject line containing the exact job title and your full name, such as Application for Executive Officer - Rakib Hasan.',
-          'In the opening paragraph, greet the hiring manager respectfully and mention the exact role you are applying for along with where you found the job circular.',
-          'In the second paragraph, briefly highlight two or three relevant qualifications, skills, or past achievements that match what the company is looking for.',
-          'Close politely with your phone number, thank them for their time, and double-check that your PDF CV is properly attached before clicking send.'
+          'Sending a job application email with nothing in the message body except your attached resume is one of the fastest ways to get ignored by recruiters. HR managers receive hundreds of emails for every opening, and a concise, polite email cover letter immediately signals professionalism, strong written communication, and genuine interest in the company.',
+          'Start with a crystal-clear email subject line that follows any instructions given in the circular. If no specific format is mentioned, write something direct such as "Application for the Post of Junior Executive – Your Full Name." Avoid vague subjects like "CV" or "Job Application," which often get lost in busy HR inboxes.',
+          'Begin the email body with a respectful greeting—addressing the hiring manager by name if known, or using "Dear Hiring Manager,"—followed by a short opening paragraph stating the exact position you are applying for and where you saw the job circular. Keep your tone polite, confident, and free of overly dramatic flattery.',
+          'In the second paragraph, summarize in three to four sentences why you are a strong match for the role. Highlight your relevant degree, key technical or software skills, and one concrete achievement or internship experience that proves you can add value quickly. Think of this paragraph as a bridge connecting your CV to the company’s immediate needs.',
+          'Close the email with a courteous thank-you, your full name, active phone number, and a brief note confirming that your CV is attached in PDF format. Before pressing Send, double-check that the attachment is actually included, the company name is spelled correctly, and there are zero typos.'
         ]
       },
       9: {
@@ -293,11 +297,11 @@
         title: 'Higher Education vs Technical Skills: Which Career Path Wins?',
         img: makeCoverSvg('#18181b', '#b91c1c', 'CAREER PATH', 'Degree vs Skill 2026'),
         paras: [
-          'After completing higher secondary exams, students often wonder whether to pursue a traditional university degree or enroll in technical and vocational training. In truth, both paths serve different career goals effectively.',
-          'If your ambition is to enter civil service, banking, university teaching, or corporate management, completing a strong bachelor’s and master’s degree remains essential.',
-          'On the other hand, if you want to enter the workforce quickly or seek skilled employment abroad, diploma engineering, electrical trades, healthcare support, and IT certifications offer faster returns.',
-          'The smartest strategy for most students today is combining both worlds: pursue your academic degree while learning at least one practical software or technical skill on the side.',
-          'Evaluating your family situation, personal interests, and five-year career vision will help you choose the path that brings the greatest long-term stability.'
+          'After completing HSC or secondary exams, students and parents frequently debate whether to pursue a traditional four-year university degree or enroll in technical and vocational diploma programs. Because both pathways require significant time and financial investment, making an informed decision based on career goals rather than social pressure is critical.',
+          'A traditional bachelor’s and master’s degree remains indispensable if your goal is to enter civil service, public or private banking, university teaching, medicine, law, or senior corporate management. Many formal recruitment circulars strictly require a recognized honors degree as the minimum eligibility threshold just to sit for the exam.',
+          'On the other hand, technical and vocational education—including diploma engineering, electrical maintenance, HVAC, nursing, graphic design, and software development—offers a much shorter route into paid employment. Skilled technicians and IT specialists are in high demand both inside Bangladesh’s industrial sectors and in overseas job markets across the Middle East, Europe, and East Asia.',
+          'Rather than treating degrees and technical skills as opposites, the smartest students today combine both. If you are enrolled in a university degree program, spend evenings or semester breaks acquiring a practical digital or trade skill. Conversely, if you complete a technical diploma, continue strengthening your English and management fundamentals so you can advance into supervisory roles.',
+          'Ultimately, the winning career path depends on your family’s financial timeline, personal strengths, and five-year vision. Honest self-assessment paired with continuous skill upgrading ensures you stay employable regardless of how industries evolve.'
         ]
       },
       10: {
@@ -305,14 +309,32 @@
         title: 'How to Get Hired Fast in Super Shops, Sales & Security Jobs',
         img: makeCoverSvg('#7f1d1d', '#991b1b', 'RETAIL JOBS', 'Retail &amp; Security Jobs'),
         paras: [
-          'Major retail chains, super shops, e-commerce delivery networks, and security agencies hire salesmen, cashiers, delivery riders, and security guards throughout the year.',
-          'One major advantage of these roles is that SSC or HSC graduates can apply directly without going through lengthy written examinations, allowing faster onboarding.',
-          'Before attending a walk-in interview or applying online, keep copies of your National ID (NID), educational certificates, passport-size photos, and a simple biodata ready.',
-          'Employers in retail and security value honesty, punctuality, polite customer service, and physical readiness above everything else. Wearing neat clothes and speaking respectfully during the interview boosts your selection chances.',
-          'Always apply through official company portals or verified branch offices, and never pay money to anyone promising a job placement.'
+          'Leading retail chains, super shops, e-commerce delivery networks, and licensed security companies across Bangladesh hire thousands of salesmen, cashiers, store associates, delivery riders, and security guards every single month. Because retail expansion continues rapidly across Dhaka, Chattogram, and district towns, these sectors provide some of the fastest and most accessible employment opportunities.',
+          'A major advantage of entry-level retail and security jobs is that SSC or HSC graduates—and sometimes even candidates with basic literacy—can apply directly without waiting months for complex written exams. Many employers conduct walk-in interviews or rapid phone screenings, allowing qualified candidates to start working within one to two weeks.',
+          'To be ready for immediate selection, keep a neat document file containing photocopies of your National ID (NID) or birth certificate, educational certificates, two recent passport-size photographs, and a simple one-page biodata with accurate emergency contact numbers. Having complete paperwork ready on interview day immediately puts you ahead of unprepared applicants.',
+          'During walk-in interviews, supervisors look primarily for honesty, punctuality, physical fitness, and polite communication. Wear clean, ironed clothes, greet the interviewer respectfully, speak clearly, and show willingness to work flexible shifts or weekend hours. In customer-facing roles like cashier or sales associate, a calm smile and basic math accuracy make a huge positive impression.',
+          'Always apply only through official company career pages, verified job portals like Job News BD, or direct branch offices. Never pay cash or mobile-banking fees to any middleman promising guaranteed job placement, as legitimate employers never charge applicants for interviews.'
         ]
       }
     };
+
+    // Deterministic per-page + per-day + random-nonce secret checksum
+    const CODE_SALT = 7919;
+    function getTodayStamp() {
+      const d = new Date();
+      return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
+    }
+    function computeChecksum(pageId, dayStamp, nonce) {
+      const raw = (pageId * 131 + dayStamp * 17 + nonce * 37 + CODE_SALT) % 1000;
+      return String(raw).padStart(3, '0');
+    }
+    function buildPageCode(pageId) {
+      const pid = String(pageId).padStart(2, '0');
+      const nonce = Math.floor(100 + Math.random() * 900); // 100..999
+      const dayStamp = getTodayStamp();
+      const chk = computeChecksum(pageId, dayStamp, nonce);
+      return `P${pid}-${nonce}${chk}`;
+    }
 
     function showToast(msg) {
       const t = document.getElementById('toast');
@@ -324,7 +346,7 @@
 
     document.addEventListener('DOMContentLoaded', () => {
       const params = new URLSearchParams(window.location.search);
-      const id = Number(params.get('id')) || 1;
+      const id = Math.min(10, Math.max(1, Number(params.get('id')) || 1));
       const post = BLOG_DETAILS[id] || BLOG_DETAILS[1];
 
       document.title = `${post.title} — Job News BD`;
@@ -337,6 +359,27 @@
 
       if (window.lucide) lucide.createIcons();
 
+      const storageKey = `jobnewsbd_page_code_v1_${id}`;
+      function getValidCachedCode() {
+        try {
+          const raw = localStorage.getItem(storageKey);
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.code && parsed.expiresAt > Date.now()) {
+            return parsed.code;
+          }
+        } catch (e) { /* ignore */ }
+        return null;
+      }
+      function saveCachedCode(code) {
+        try {
+          localStorage.setItem(storageKey, JSON.stringify({
+            code,
+            expiresAt: Date.now() + 24 * 60 * 60 * 1000
+          }));
+        } catch (e) { /* ignore */ }
+      }
+
       // 20-second countdown
       let left = 20;
       const secEl = document.getElementById('countdownSec');
@@ -348,14 +391,24 @@
         if (left <= 0) {
           clearInterval(timer);
           document.getElementById('countdownBox').classList.add('hidden');
-          document.getElementById('getCodeWrap').classList.remove('hidden');
+          const cached = getValidCachedCode();
+          if (cached) {
+            document.getElementById('generatedCodeText').textContent = cached;
+            document.getElementById('codeResultWrap').classList.remove('hidden');
+          } else {
+            document.getElementById('getCodeWrap').classList.remove('hidden');
+          }
           if (window.lucide) lucide.createIcons();
         }
       }, 1000);
 
       document.getElementById('getCodeBtn').addEventListener('click', () => {
-        const code = Math.floor(100000 + Math.random() * 900000);
-        document.getElementById('generatedCodeText').textContent = String(code);
+        let code = getValidCachedCode();
+        if (!code) {
+          code = buildPageCode(id);
+          saveCachedCode(code);
+        }
+        document.getElementById('generatedCodeText').textContent = code;
         document.getElementById('getCodeWrap').classList.add('hidden');
         document.getElementById('codeResultWrap').classList.remove('hidden');
         if (window.lucide) lucide.createIcons();

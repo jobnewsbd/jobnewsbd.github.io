@@ -265,6 +265,26 @@
           </div>
         </div>
       </div>
+
+      <!-- Worker Code Verifier -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-5 py-4 bg-zinc-950 text-white flex items-center justify-between">
+          <h2 class="font-bold text-sm flex items-center gap-2">
+            <i data-lucide="shield-check" class="w-4 h-4 text-amber-400"></i>
+            <span>Verify Worker Blog Codes</span>
+          </h2>
+          <span class="text-[11px] text-amber-300 font-semibold">Anti-Fake Check</span>
+        </div>
+        <div class="p-5 space-y-3">
+          <p class="text-xs text-slate-600">Paste codes submitted by workers (one per line or separated by commas, e.g. <code class="px-1.5 py-0.5 bg-slate-100 rounded font-mono">P01-482915</code>) to verify which blog page they visited and catch fake or duplicate codes.</p>
+          <textarea id="verifyCodesInput" rows="3" placeholder="P01-482915, P02-731402..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-brand-700"></textarea>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="verifyCodesBtn" type="button" class="px-4 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold transition">Verify Codes</button>
+            <span id="verifySummary" class="text-xs font-semibold text-slate-600"></span>
+          </div>
+          <div id="verifyResultsList" class="hidden divide-y divide-slate-100 border border-slate-200 rounded-xl overflow-hidden text-xs"></div>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -806,6 +826,66 @@
           btn.disabled = false;
           btn.textContent = 'Yes, Delete Job';
         }
+      });
+      const CODE_SALT = 7919;
+      function dayStampOffset(offsetDays) {
+        const d = new Date(Date.now() - offsetDays * 86400000);
+        return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
+      }
+      function computeChecksum(pageId, dayStamp, nonce) {
+        const raw = (pageId * 131 + dayStamp * 17 + nonce * 37 + CODE_SALT) % 1000;
+        return String(raw).padStart(3, '0');
+      }
+      function verifySingleCode(rawCode) {
+        const clean = rawCode.trim().toUpperCase();
+        const m = /^P(\d{2})-(\d{3})(\d{3})$/.exec(clean);
+        if (!m) return { code: clean, valid: false, reason: 'Invalid format (must be P01-XXXXXX)' };
+        const pageId = Number(m[1]);
+        const nonce = Number(m[2]);
+        const chk = m[3];
+        if (pageId < 1 || pageId > 10) return { code: clean, valid: false, reason: 'Invalid blog page number' };
+        for (let off = 0; off <= 2; off++) {
+          const ds = dayStampOffset(off);
+          if (computeChecksum(pageId, ds, nonce) === chk) {
+            const label = off === 0 ? 'Today' : `${off}d ago`;
+            return { code: clean, valid: true, pageId, dateLabel: label };
+          }
+        }
+        return { code: clean, valid: false, reason: 'Fake / tampered checksum' };
+      }
+
+      document.getElementById('verifyCodesBtn').addEventListener('click', () => {
+        const raw = document.getElementById('verifyCodesInput').value;
+        const tokens = raw.split(/[\s,;]+/).map((t) => t.trim()).filter(Boolean);
+        const listEl = document.getElementById('verifyResultsList');
+        const sumEl = document.getElementById('verifySummary');
+        if (tokens.length === 0) {
+          listEl.classList.add('hidden');
+          sumEl.textContent = 'Enter at least one code to verify.';
+          return;
+        }
+        const seenCodes = new Set();
+        const seenPages = new Set();
+        let validCount = 0;
+        listEl.innerHTML = tokens.map((tok) => {
+          const res = verifySingleCode(tok);
+          const isDupCode = seenCodes.has(res.code);
+          seenCodes.add(res.code);
+          let statusHtml = '';
+          if (!res.valid) {
+            statusHtml = `<span class="px-2 py-0.5 rounded-full bg-red-100 text-red-700 font-bold">FAKE / INVALID</span> <span class="text-slate-500 ml-1">${res.reason}</span>`;
+          } else if (isDupCode) {
+            statusHtml = `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold">DUPLICATE CODE</span> <span class="text-slate-500 ml-1">Blog #${res.pageId}</span>`;
+          } else {
+            validCount++;
+            const dupPage = seenPages.has(res.pageId);
+            seenPages.add(res.pageId);
+            statusHtml = `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold">VALID</span> <span class="text-slate-700 ml-1">Blog #${res.pageId} (${res.dateLabel})${dupPage ? ' • Same page repeated' : ''}</span>`;
+          }
+          return `<div class="px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 bg-white"><code class="font-mono font-bold text-slate-900">${res.code}</code><div>${statusHtml}</div></div>`;
+        }).join('');
+        listEl.classList.remove('hidden');
+        sumEl.textContent = `${validCount} valid out of ${tokens.length} (${seenPages.size} unique blog pages)`;
       });
     });
   </script>
