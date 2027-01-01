@@ -95,7 +95,7 @@ def make_fb_caption(job):
         f"💰 Salary: {salary}\n"
         f"📍 Location: {location}\n"
         f"⏰ Deadline: {deadline}\n\n"
-        f"🔗 Full Details & Apply:\n{SITE_URL}\n\n"
+        f"🔗 Full details & apply link: Check comment\n\n"
         f"#JobNewsBD #BDJobs #{cat_tag}Job #BangladeshJobs"
     )
 
