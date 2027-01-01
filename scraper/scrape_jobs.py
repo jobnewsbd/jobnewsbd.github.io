@@ -75,16 +75,94 @@ def format_fb_date(date_str):
         return str(date_str)
 
 
+def generate_hashtags(job):
+    tags = ["#JobNewsBD"]
+    text = f"{job.get('title', '')} {job.get('organization', '')} {job.get('location', '')}".lower()
+    cat = str(job.get("category", "")).lower()
+
+    cat_map = {
+        "government": ["#BDGovtJob", "#SorkariChakri", "#TeletalkJob"],
+        "bank": ["#BankJobBD", "#BankingCareer", "#BankCircular"],
+        "ngo": ["#NGOJobBD", "#UNJobsBD", "#DevelopmentJobs"],
+        "retail & sales": ["#SalesJobBD", "#SuperShopJob", "#RetailJobs"],
+        "security": ["#SecurityJobBD", "#SecurityGuardJob", "#GuardJobs"],
+        "it & tech": ["#ITJobBD", "#SoftwareJobsBD", "#TechCareerBD"],
+        "private": ["#PrivateJobBD", "#CorporateJobsBD", "#CompanyJob"],
+    }
+    cat_tags = cat_map.get(cat, ["#BDJobs", "#BangladeshJobs"])
+    tags.append(cat_tags[0])
+
+    keyword_tags = [
+        (["lged", "এলজিইডি"], "#LGEDJob"),
+        (["civil surgeon", "সিভিল সার্জন"], "#CivilSurgeonJob"),
+        (["ministry", "মন্ত্রণালয়"], "#MinistryJob"),
+        (["health", "স্বাস্থ্য", "hospital", "হাসপাতাল", "doctor", "nurse"], "#HealthJobBD"),
+        (["teacher", "শিক্ষক", "school", "college", "university", "বিশ্ববিদ্যালয়"], "#TeachingJobBD"),
+        (["police", "পুলিশ", "army", "সেনাবাহিনী", "navy", "air force", "ansar", "আনসার", "bgb"], "#DefenseJobBD"),
+        (["engineer", "প্রকৌশলী", "ইঞ্জিনিয়ার"], "#EngineerJobBD"),
+        (["officer", "অফিসার"], "#OfficerJob"),
+        (["driver", "ড্রাইভার"], "#DriverJobBD"),
+        (["accountant", "হিসাব", "finance"], "#AccountsJobBD"),
+        (["computer", "ডাটা এন্ট্রি", "data entry", "operator", "অপারেটর"], "#ComputerOperatorJob"),
+        (["shwapno", "স্বপ্ন"], "#ShwapnoJob"),
+        (["aarong", "আড়ং"], "#AarongJob"),
+        (["daraz", "দারাজ"], "#DarazJob"),
+        (["rfl", "pran"], "#PRANRFLJob"),
+        (["brac", "ব্র্যাক"], "#BRACJob"),
+        (["unicef"], "#UNICEFJob"),
+        (["bpc", "পেট্রোলিয়াম"], "#BPCJob"),
+        (["railway", "রেলওয়ে"], "#RailwayJobBD"),
+        (["bank", "ব্যাংক"], "#BankJobBD"),
+    ]
+    for kws, tag in keyword_tags:
+        if any(k in text for k in kws) and tag not in tags:
+            tags.append(tag)
+            if len(tags) >= 4:
+                break
+
+    district_tags = [
+        (["dhaka", "ঢাকা"], "#DhakaJobs"),
+        (["chattogram", "chittagong", "চট্টগ্রাম"], "#ChattogramJobs"),
+        (["manikganj", "মানিকগঞ্জ"], "#ManikganjJobs"),
+        (["rajshahi", "রাজশাহী"], "#RajshahiJobs"),
+        (["khulna", "খুলনা"], "#KhulnaJobs"),
+        (["sylhet", "সিলেট"], "#SylhetJobs"),
+        (["barishal", "barisal", "বরিশাল"], "#BarishalJobs"),
+        (["rangpur", "রংপুর"], "#RangpurJobs"),
+        (["mymensingh", "ময়মনসিংহ"], "#MymensinghJobs"),
+        (["comilla", "cumilla", "কুমিল্লা"], "#CumillaJobs"),
+        (["gazipur", "গাজীপুর"], "#GazipurJobs"),
+        (["narayanganj", "নারায়ণগঞ্জ"], "#NarayanganjJobs"),
+    ]
+    for kws, tag in district_tags:
+        if any(k in text for k in kws) and tag not in tags:
+            tags.append(tag)
+            break
+
+    year = datetime.datetime.utcnow().year
+    year_tag = f"#JobCircular{year}"
+    if year_tag not in tags:
+        tags.append(year_tag)
+
+    for extra in cat_tags[1:] + ["#BDJobs", "#BangladeshJobs", "#JobAlertBD"]:
+        if len(tags) >= 6:
+            break
+        if extra not in tags:
+            tags.append(extra)
+
+    return " ".join(tags[:6])
+
+
 def make_fb_caption(job):
     title = job.get("title") or "New Job Circular"
     org = job.get("organization") or "Bangladesh Employer"
     cat = job.get("category") or "Job"
-    cat_tag = re.sub(r"[^A-Za-z0-9]", "", str(cat)) or "BD"
     vac = job.get("vacancies") or "See Circular"
     edu = job.get("education") or job.get("qualification") or "See Official Notice"
     salary = job.get("salary") or "As per Official Circular"
     location = job.get("location") or "Bangladesh"
     deadline = format_fb_date(job.get("deadline"))
+    hashtags = generate_hashtags(job)
 
     return (
         f"📢 NEW JOB CIRCULAR: {title}\n"
@@ -96,7 +174,7 @@ def make_fb_caption(job):
         f"📍 Location: {location}\n"
         f"⏰ Deadline: {deadline}\n\n"
         f"🔗 Full details & apply link: Check comment\n\n"
-        f"#JobNewsBD #BDJobs #{cat_tag}Job #BangladeshJobs"
+        f"{hashtags}"
     )
 
 
