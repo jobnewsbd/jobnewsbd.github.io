@@ -624,20 +624,96 @@
       }
     }
 
+    function buildHashtags(job) {
+      const tags = new Set(['#JobNewsBD']);
+      const text = `${job.title || ''} ${job.organization || ''} ${job.location || ''}`.toLowerCase();
+      const cat = String(job.category || '').toLowerCase();
+
+      const catMap = {
+        government: ['#BDGovtJob', '#SorkariChakri', '#TeletalkJob'],
+        bank: ['#BankJobBD', '#BankingCareer', '#BankCircular'],
+        ngo: ['#NGOJobBD', '#UNJobsBD', '#DevelopmentJobs'],
+        'retail & sales': ['#SalesJobBD', '#SuperShopJob', '#RetailJobs'],
+        security: ['#SecurityJobBD', '#SecurityGuardJob', '#GuardJobs'],
+        'it & tech': ['#ITJobBD', '#SoftwareJobsBD', '#TechCareerBD'],
+        private: ['#PrivateJobBD', '#CorporateJobsBD', '#CompanyJob']
+      };
+      const catTags = catMap[cat] || ['#BDJobs', '#BangladeshJobs'];
+      tags.add(catTags[0]);
+
+      const kwTags = [
+        [['lged', 'এলজিইডি'], '#LGEDJob'],
+        [['civil surgeon', 'সিভিল সার্জন'], '#CivilSurgeonJob'],
+        [['ministry', 'মন্ত্রণালয়'], '#MinistryJob'],
+        [['health', 'স্বাস্থ্য', 'hospital', 'হাসপাতাল', 'doctor', 'nurse'], '#HealthJobBD'],
+        [['teacher', 'শিক্ষক', 'school', 'college', 'university', 'বিশ্ববিদ্যালয়'], '#TeachingJobBD'],
+        [['police', 'পুলিশ', 'army', 'সেনাবাহিনী', 'navy', 'air force', 'ansar', 'আনসার', 'bgb'], '#DefenseJobBD'],
+        [['engineer', 'প্রকৌশলী', 'ইঞ্জিনিয়ার'], '#EngineerJobBD'],
+        [['officer', 'অফিসার'], '#OfficerJob'],
+        [['driver', 'ড্রাইভার'], '#DriverJobBD'],
+        [['accountant', 'হিসাব', 'finance'], '#AccountsJobBD'],
+        [['computer', 'ডাটা এন্ট্রি', 'data entry', 'operator', 'অপারেটর'], '#ComputerOperatorJob'],
+        [['shwapno', 'স্বপ্ন'], '#ShwapnoJob'],
+        [['aarong', 'আড়ং'], '#AarongJob'],
+        [['daraz', 'দারাজ'], '#DarazJob'],
+        [['rfl', 'pran'], '#PRANRFLJob'],
+        [['brac', 'ব্র্যাক'], '#BRACJob'],
+        [['unicef'], '#UNICEFJob'],
+        [['bpc', 'পেট্রোলিয়াম'], '#BPCJob'],
+        [['railway', 'রেলওয়ে'], '#RailwayJobBD'],
+        [['bank', 'ব্যাংক'], '#BankJobBD']
+      ];
+      for (const [kws, tag] of kwTags) {
+        if (kws.some((k) => text.includes(k))) {
+          tags.add(tag);
+          if (tags.size >= 4) break;
+        }
+      }
+
+      const districts = [
+        [['dhaka', 'ঢাকা'], '#DhakaJobs'],
+        [['chattogram', 'chittagong', 'চট্টগ্রাম'], '#ChattogramJobs'],
+        [['manikganj', 'মানিকগঞ্জ'], '#ManikganjJobs'],
+        [['rajshahi', 'রাজশাহী'], '#RajshahiJobs'],
+        [['khulna', 'খুলনা'], '#KhulnaJobs'],
+        [['sylhet', 'সিলেট'], '#SylhetJobs'],
+        [['barishal', 'barisal', 'বরিশাল'], '#BarishalJobs'],
+        [['rangpur', 'রংপুর'], '#RangpurJobs'],
+        [['mymensingh', 'ময়মনসিংহ'], '#MymensinghJobs'],
+        [['comilla', 'cumilla', 'কুমিল্লা'], '#CumillaJobs'],
+        [['gazipur', 'গাজীপুর'], '#GazipurJobs'],
+        [['narayanganj', 'নারায়ণগঞ্জ'], '#NarayanganjJobs']
+      ];
+      for (const [kws, tag] of districts) {
+        if (kws.some((k) => text.includes(k))) {
+          tags.add(tag);
+          break;
+        }
+      }
+
+      const year = new Date().getFullYear();
+      tags.add(`#JobCircular${year}`);
+      for (const extra of catTags.slice(1).concat(['#BDJobs', '#BangladeshJobs', '#JobAlertBD'])) {
+        if (tags.size >= 6) break;
+        tags.add(extra);
+      }
+      return Array.from(tags).slice(0, 6).join(' ');
+    }
+
     function buildFbCaption(job) {
       return [
         `📢 NEW JOB CIRCULAR: ${job.title}`,
         `🏢 Organization: ${job.organization}`,
         `📂 Category: ${job.category} Job`,
-        `👥 Vacancies: ${job.vacancies}`,
-        `🎓 Qualification: ${job.qualification}`,
+        `👥 Vacancies: ${job.vacancies || 'See Circular'}`,
+        `🎓 Qualification: ${job.qualification || job.education || 'See Official Notice'}`,
         `💰 Salary: ${job.salary || 'Negotiable / As per Govt Scale'}`,
-        `📍 Location: ${job.location}`,
+        `📍 Location: ${job.location || 'Bangladesh'}`,
         `⏰ Deadline: ${formatDate(job.deadline)}`,
         ``,
         `🔗 Full details & apply link: Check comment`,
         ``,
-        `#JobNewsBD #BDJobs #${job.category.replace(/[^a-zA-Z]/g, '')}Job #BangladeshJobs`
+        buildHashtags(job)
       ].join('\n');
     }
 
